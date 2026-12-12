@@ -22,7 +22,12 @@ Empty slots are left out of the page and marked with HTML comments in `index.htm
 
 - [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
 - [ ] Link preview image (`og:image`, 1200x630)
-- [ ] Legal notice and privacy note. A site used for job or freelance purposes in Germany probably needs both. Check with someone qualified
+- [ ] Legal notice and privacy note. Open questions, to settle with someone qualified:
+  - Does a personal portfolio used for job search, and later maybe freelance work, need a legal notice (Impressum, section 5 DDG)?
+  - If yes, which address goes on it? Is there an accepted alternative to the home address?
+  - What does the privacy note have to say about hosting on GitHub Pages (server logs with IP addresses, a US company)?
+  - Are the outgoing links to LinkedIn, GitHub, Vercel and the project pages enough to mention, or do they need more?
+  - Do the project pages on GitHub Pages need their own notices, or does one link back to the portfolio cover them?
 - [ ] Click through all "Open" links once
 
 ## Later

@@ -70,6 +70,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);lin
 .cards{display:flex;flex-wrap:wrap;gap:20px}
 .card{flex:1 1 300px;min-width:0;background:var(--soft);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .card.pale{background:var(--teal-pale)}
+.cards.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .card.white{background:#fff}
 .card h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
 .card.small h3{font-size:27px;line-height:1.12}
