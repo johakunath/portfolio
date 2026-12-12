@@ -21,8 +21,9 @@ For each entry in `projects.js` that has a `repo`:
 Then set `shot` and `clip` for that entry in `projects.js`. Leave `clip: ''` if you could not make
 a good one. Do not change titles, descriptions, order or any other file's copy.
 
-Priority: entries with an empty `shot` first (Recipe Compass, Toy Kart Racer), then clips for the
-games, then clips for the tools. Existing stills may stay as they are.
+Priority: what `docs/CAPTURES.md` lists as open, in its order. Existing stills may stay as they
+are. Reuse the scripts in `tools/capture/` (one per project, shared helpers in `lib.mjs`) and the
+learnings in `docs/CAPTURES.md`; add a script for any new project and update its status table.
 
 ## How to capture
 

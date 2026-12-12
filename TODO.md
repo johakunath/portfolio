@@ -1,7 +1,12 @@
-# Open items
+# Backlog
 
-The page is live but unfinished. It carries `noindex`, so search engines skip it.
-Empty slots are left out of the page and marked with HTML comments in `index.html`.
+What is open, who does it, and what is done. Tick an item when it lands on `main` and move it to
+Done with the date. Why things are the way they are: `docs/INTENT.md`.
+
+## Status
+
+Live on GitHub Pages from `main`, unfinished, hidden from search engines (`noindex`). Empty slots
+are left out of the page and marked with HTML comments in `index.html` that point here.
 
 ## Content (Johannes)
 
@@ -10,13 +15,17 @@ Empty slots are left out of the page and marked with HTML comments in `index.htm
 - [ ] Work case: one sentence for "Why this way"
 - [ ] One sentence per company on what you learned there
 - [ ] Cases 2 and 3
-- [ ] Public links for Winzig im Altbau and Recipe Compass
+- [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
 
-## Captures (Claude Code or Codex, see docs/CAPTURE-PROMPT.md)
+## Captures
 
-- [ ] Stills for Recipe Compass, Winzig im Altbau, Toy Kart Racer, Finance dashboard (demo data only)
-- [ ] Teaser clips for the games, then the tools
+Status per project and the how-to: `docs/CAPTURES.md`.
+
+- [ ] Johannes: record about ten seconds of play on the PC for Ruinenstadt Berlin, Silicon Dawn and Toy Kart Racer (OBS Studio or Xbox Game Bar, Win+Alt+R) and drop the videos into a chat. An agent encodes them and opens the pull request
+- [ ] Winzig im Altbau: still and clip, once it has a repo or Johannes sends a recording
+- [ ] Finance dashboard: still only after the app has a demo mode with invented data (work in its own repo); until then the tile stays plain
+- [ ] Agent: Toy Kart Racer still is a crop of an older PC screenshot; replace it with a frame from the new recording
 
 ## Before the link goes on LinkedIn
 
@@ -35,3 +44,10 @@ Empty slots are left out of the page and marked with HTML comments in `index.htm
 - [ ] Real 3D figure in the box
 - [ ] Archive page with portfolio versions 1 and 2
 - [ ] Monthly link check
+
+## Done
+
+- 2026-12-12: Stills for Recipe Compass and Toy Kart Racer; hover clips for nine projects (iSFP-Schnellcheck, Kiezradar, Contracting site, Betongold Tycoon, Wärmewende Tycoon, Ich will malen, Vessel, Wertsteigerung estimator, Recipe Compass). Capture scripts in `tools/capture/`
+- 2026-12-12: Agent docs (`AGENTS.md`, `CLAUDE.md`), `docs/INTENT.md`, `docs/CAPTURES.md`
+- 2026-12-12: "Where I'm most useful" reduced to four cards; legal questions listed
+- 2026-12-12: Portfolio v3: collector's box page, shelf, capture prompt

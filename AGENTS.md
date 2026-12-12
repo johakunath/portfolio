@@ -1,0 +1,81 @@
+# Agent guide
+
+For any AI coding tool (Claude Code, Codex, Cursor, …). Read this first; together with the files it
+points to, it replaces a handover. `CLAUDE.md` imports this file.
+
+## What this is
+
+Johannes Kunath's personal portfolio: one static page (HTML, CSS, a little JavaScript, no build
+step, no dependencies), served by GitHub Pages from `main`. It is live but unfinished and carries
+`noindex` until launch. Why it exists and what it must say: [docs/INTENT.md](docs/INTENT.md).
+
+## Read order (stop when you have enough)
+
+1. This file.
+2. [TODO.md](TODO.md): the backlog. What is done, what is open, who does it.
+3. The doc for your task: [docs/INTENT.md](docs/INTENT.md) for copy, structure or design;
+   [docs/CAPTURES.md](docs/CAPTURES.md) for project stills and clips.
+4. Only the code you touch. The whole site is four files.
+
+## Files
+
+| Path | What it holds |
+|---|---|
+| `index.html` | All page content. Open slots are HTML comments that point to `TODO.md` |
+| `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow, Newsreader; SIL OFL) |
+| `projects.js` | The shelf: one entry per project (title, text, kind, still, clip, link, repo) |
+| `main.js` | Renders the shelf, plays a clip on hover (or in view on touch screens), turns the box while scrolling |
+| `assets/box/` | Vinyl figure and accessories of the hero box |
+| `assets/shots/`, `assets/clips/` | Project stills (960x600 JPEG) and hover clips (960x600 MP4) |
+| `assets/logos/` | Empty until the official company logos arrive (see `TODO.md`) |
+| `docs/INTENT.md` | Goal, audience, page concept, content rules, decision log |
+| `docs/CAPTURES.md` | Capture status per project, how captures are made, what to watch out for |
+| `docs/CAPTURE-PROMPT.md` | Self-contained prompt for an agent that makes stills and clips |
+| `docs/captures-sheet.jpg` | Contact sheet of the last capture run |
+| `tools/capture/` | Playwright and ffmpeg scripts that made the captures. Dev only, never loaded by the page |
+
+## Rules
+
+- Static site: no build step, no framework, no npm dependencies for the page itself. No external
+  fonts, scripts or trackers. No GitHub Actions (none exist; keep it that way).
+- Public repository: no personal data beyond what the page already shows. No e-mail addresses,
+  street addresses, phone numbers, keys or tokens in code, docs, images or commits.
+- The work case stays without company or customer names, screenshots or numbers beyond those
+  already on the page.
+- No tool or technology badges on project tiles.
+- Page copy is English, plain and short. No em dashes, no filler phrases.
+- Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
+  mockup with example content in the chat and let Johannes choose. Routine edits need none.
+- Captures follow the privacy rules in `docs/CAPTURE-PROMPT.md` (demo data only for the finance
+  dashboard, no Betongold start screen, no real names or addresses in any frame).
+- Keep facts in one place: backlog in `TODO.md`, reasons in `docs/INTENT.md`, capture status in
+  `docs/CAPTURES.md`. Move text instead of copying it.
+
+## Working with the owner
+
+- Johannes is not a programmer. Make every code, config and git change yourself; give him steps
+  only on websites (GitHub). Never ask him to use a terminal.
+- Branch per change, one pull request. Open it as a draft, set it to ready when done: that starts
+  the Codex review. Fix its findings in one push without a new review. Johannes merges unless he
+  asked you to.
+- At the end of a session: update `TODO.md` (tick or remove done items, add new ones with an owner)
+  and, if something was decided, the decision log in `docs/INTENT.md`.
+
+## Checking a change
+
+There are no tests. Serve the folder and look at it:
+
+```sh
+python3 -m http.server 8000          # then open http://127.0.0.1:8000
+node tools/capture/shelf.mjs         # headless check: no failed requests, a clip plays on hover
+```
+
+Look at desktop width and at a phone width (about 390 px) for any layout change.
+
+## Common jobs
+
+- **Add a project to the shelf:** one entry in `projects.js`. Still and clip specs are in the
+  header comment of that file; make them with `tools/capture/` (see `docs/CAPTURES.md`).
+- **Swap in company logos:** files into `assets/logos/`, then follow the comment above the company
+  strip in `index.html`.
+- **Launch:** the checklist under "Before the link goes on LinkedIn" in `TODO.md`.
