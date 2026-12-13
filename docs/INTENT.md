@@ -23,6 +23,18 @@ things himself.
   generalist (a scale-up, a startup and a corporate, each needing a different job).
 - Proof over claims: a work case and a shelf of side projects people can open.
 
+Positioning:
+
+- End-to-end product manager: discover, build, evaluate, improve.
+- Knowing what customers need is the hard part. Building is the method: a working first version
+  gets a decision sooner. The page sells the outcome, not the build.
+- Division of labour: product answers the why and the what, engineers and designers answer the
+  how. Never present Johannes as an engineer, or as a builder only.
+- He wants to stay hireable across energy, electricity, proptech and other sectors. Nothing on the
+  page may tie him to heating alone.
+- Wording: "end-to-end product manager" and "agentic AI tools". Not "jack of all trades", not
+  "vibe coding", not "AI product manager".
+
 ## Page, top to bottom
 
 1. **Hero with the box:** a vinyl figure of Johannes in collector's packaging, with accessories
@@ -47,13 +59,48 @@ things himself.
 - Private projects (finance dashboard) appear only with clearly invented demo data, or as a plain
   tile.
 
+## Design rules
+
+Settled; change only when Johannes asks.
+
+- Palette: white ground, ink `#16161d`, turquoise `#2ec4b6` for the box and accents (yellow was
+  rejected), coral for small accents only. The page is light and may be fun.
+- Type: Newsreader for headlines, Barlow for body text. The name in the navigation is Barlow 600.
+- The box: turned to the right when it enters from the bottom of the screen, straight in the
+  middle, turned to the left as it leaves at the top. Smaller angle on phones. The accessories
+  have different sizes.
+- Cards lift on hover, with an outline and a shadow.
+- "Where I'm most useful" has four cards at most.
+- No project counts anywhere, because the numbers change.
+- The company section is headed "One field, three very different companies". Never "the same job".
+- Tool names (Claude Code, Codex) appear in the "Product builder" card only. Never in the work
+  case, the company section or the shelf tiles. That card cites only the shelf as proof.
+- Empty content slots are left out of the live page. No bracket placeholders.
+
+## Rejected directions
+
+Do not bring these back.
+
+| Idea | Why it was rejected |
+|---|---|
+| Version 1: plain project list with a 3D toggle | Fine but forgettable |
+| Version 2: thermal-camera hero with a building to retrofit | The heat theme said nothing about Johannes and tied him to heating; the cursor temperature read as a gimmick; thermal covers looked odd on games; too dark |
+| 3D fly-through of the projects | Messy, hard to read |
+| "How I work" as a linear process with handovers | He fits the process to each company; there is no fixed sequence |
+| Six cards in "Where I'm most useful" | Too many. Dropped "teams that pull in different directions" (every product manager claims it) and "rules inside a tool" (repeats the Market translator card) |
+| Tool or technology badges on project tiles | Uneven and not credible if some projects show them and the work case cannot |
+| Concept A (editorial) and concept B (case file) | A was nothing special. B's case block and timeline were merged into concept C, the collector's box |
+
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-12 | Version 3: collector's box page with a shelf of projects, stills and hover clips | Reason not written down. Versions 1 and 2 are to go on an archive page (backlog) |
-| 2026-12-12 | "Where I'm most useful" has four cards | Commit 92c9c18; the reason was not written down |
+| 2026-12-12 | Version 3: collector's box page with a shelf of projects, stills and hover clips | Versions 1 and 2 and concepts A and B fell short; B's case block and timeline went into C (see Rejected directions). Versions 1 and 2 are to go on an archive page (backlog) |
+| 2026-12-12 | "Where I'm most useful" has four cards | Six were too many; two cards repeated other claims (see Rejected directions, commit 92c9c18) |
 | 2026-12-12 | Shelf captures are made by an agent from the project repos (`docs/CAPTURE-PROMPT.md`) | Repeatable, and nothing is deployed or changed in the projects |
 | 2026-12-12 | 3D games (Ruinenstadt, Silicon Dawn) and the Godot racer get no clip from a cloud session | Software WebGL runs at about 4 fps; Godot needs a GPU. Clips come from the desktop PC |
 | 2026-12-12 | Recipe Compass clip uses a stubbed AI answer with invented dishes | The suggestion step needs a paid OpenAI key; the rest of the flow is the real app |
 | 2026-12-12 | Finance dashboard gets no still for now | It has no demo mode, and its data must never be public |
+| 2026-12-12 | Fonts are self-hosted | A German site then sends no requests to Google |
+| 2026-12-12 | The page carries `noindex` | Until the launch checklist in `TODO.md` is done |
+| 2026-12-12 | The link goes on LinkedIn only after launch | Johannes adds it himself once the checklist is done |
