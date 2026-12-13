@@ -42,7 +42,12 @@ step, no dependencies), served by GitHub Pages from `main`. It is live but unfin
   street addresses, phone numbers, keys or tokens in code, docs, images or commits.
 - The work case stays without company or customer names, screenshots or numbers beyond those
   already on the page.
+- The work case is described generically. Never add product names, partner or vendor names,
+  comparisons with other tools, or anything about how it was built beyond "AI-assisted". If a
+  request would add any of these, stop and ask Johannes.
 - No tool or technology badges on project tiles.
+- Positioning and design are settled in `docs/INTENT.md` (Message, Design rules, Rejected
+  directions). Do not reopen them unprompted.
 - Page copy is English, plain and short. No em dashes, no filler phrases.
 - Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
   mockup with example content in the chat and let Johannes choose. Routine edits need none.
@@ -58,6 +63,10 @@ step, no dependencies), served by GitHub Pages from `main`. It is live but unfin
 - Branch per change, one pull request. Open it as a draft, set it to ready when done: that starts
   the Codex review. Fix its findings in one push without a new review. Johannes merges unless he
   asked you to.
+- `TODO.md` is the only backlog for the page. The LinkedIn profile and posts are handled outside
+  this repository; do not track them here.
+- On Johannes' desktop PC: at most three background agents, and only one of them runs tests,
+  headless-browser captures or GPU jobs at a time.
 - At the end of a session: update `TODO.md` (tick or remove done items, add new ones with an owner)
   and, if something was decided, the decision log in `docs/INTENT.md`.
 

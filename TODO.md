@@ -10,13 +10,14 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 ## Content (Johannes)
 
-- [ ] Four official logo files into `assets/logos/` (Thermondo, Eigensonne, Techem, Elevion Energy). The strip shows the names as text until then. Get a quick OK from the employer for the Elevion logo
+- [ ] Four official logo files into `assets/logos/` (Thermondo, Eigensonne, Techem, Elevion Energy). Use each logo only with that company's permission. The strip shows the names as text until then
 - [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
 - [ ] Work case: one sentence for "Why this way"
 - [ ] One sentence per company on what you learned there
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
+- [ ] Check on the live page, desktop and phone: box rotation direction, accessory sizes, turquoise shade
 
 ## Captures
 
@@ -38,15 +39,18 @@ Status per project and the how-to: `docs/CAPTURES.md`.
   - Are the outgoing links to LinkedIn, GitHub, Vercel and the project pages enough to mention, or do they need more?
   - Do the project pages on GitHub Pages need their own notices, or does one link back to the portfolio cover them?
 - [ ] Click through all "Open" links once
+- [ ] Agent: tell Johannes when this list is complete; he adds the link to his LinkedIn About and Featured sections himself
 
 ## Later
 
 - [ ] Real 3D figure in the box
 - [ ] Archive page with portfolio versions 1 and 2
 - [ ] Monthly link check
+- [ ] GitHub profile README with a link to the site, after launch
 
 ## Done
 
+- 2026-12-13: Planning chat handed over: positioning, design rules and rejected directions in `docs/INTENT.md`; work case and backlog rules in `AGENTS.md`
 - 2026-12-12: Stills for Recipe Compass and Toy Kart Racer; hover clips for nine projects (iSFP-Schnellcheck, Kiezradar, Contracting site, Betongold Tycoon, Wärmewende Tycoon, Ich will malen, Vessel, Wertsteigerung estimator, Recipe Compass). Capture scripts in `tools/capture/`
 - 2026-12-12: Agent docs (`AGENTS.md`, `CLAUDE.md`), `docs/INTENT.md`, `docs/CAPTURES.md`
 - 2026-12-12: "Where I'm most useful" reduced to four cards; legal questions listed
