@@ -47,7 +47,7 @@ Positioning:
    2 and 3.
 6. **The shelf:** side projects from `projects.js`, each a tile with a still that plays a short clip
    on hover.
-7. **One field, three very different companies:** stage and role per company.
+7. **One field, three companies:** stage and role per company.
 8. **Accessories:** interests as chips.
 9. **Say hello:** LinkedIn and GitHub.
 
