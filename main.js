@@ -10,6 +10,22 @@
     if (text) n.textContent = text;
     return n;
   }
+  // Tag colours: the three bars of "What's in the box".
+  var KIND_COLOUR = { 'Energy tool': 'coral', 'Concept': 'coral', 'Live app': 'teal', 'Utility app': 'teal', 'Game': 'ink', 'Kids game': 'ink' };
+  // A clip plays while the mouse is on its tile. Touch screens have no hover: there only the row of tiles
+  // closest to the middle of the screen plays, and only inside the middle third. The rest stands still.
+  var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var clips = new Map(), medias = [], waiting = 0;
+  function playCentral() {
+    waiting = 0;
+    var mid = window.innerHeight / 2, best = window.innerHeight / 6;
+    var off = medias.map(function (m) { var r = m.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - mid); });
+    off.forEach(function (d) { best = Math.min(best, d); });
+    medias.forEach(function (m, i) {
+      var clip = clips.get(m);
+      if (clip) { clip.central = off[i] <= best + 8; clip.update(); }
+    });
+  }
   (window.PROJECTS || []).forEach(function (p) {
     var tile = el('li', 'tile lift');
     var media = el('div', 'tile-media');
@@ -25,20 +41,24 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = p.clip;
       v.setAttribute('aria-hidden', 'true');
       media.appendChild(v);
-      var play = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); media.classList.add('playing'); };
-      var stop = function () { v.pause(); media.classList.remove('playing'); };
-      tile.addEventListener('mouseenter', play);
-      tile.addEventListener('mouseleave', stop);
-      tile.addEventListener('focusin', play);
-      tile.addEventListener('focusout', stop);
-      // Touch screens have no hover: play while the tile is well inside the screen.
-      if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.intersectionRatio > 0.75) play(); else stop(); });
-        }, { threshold: [0, 0.75, 1] }).observe(media);
-      }
+      var clip = {
+        pointed: false, central: false,
+        update: function () {
+          var on = clip.pointed || clip.central;
+          if (on === media.classList.contains('playing')) return;
+          media.classList.toggle('playing', on);
+          if (!on) { v.pause(); return; }
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        }
+      };
+      clips.set(media, clip);
+      var point = function (on) { return function (e) { if (e.pointerType !== 'touch') { clip.pointed = on; clip.update(); } }; };
+      tile.addEventListener('pointerenter', point(true));
+      tile.addEventListener('pointerleave', point(false));
+      if (!touch) { tile.addEventListener('focusin', point(true)); tile.addEventListener('focusout', point(false)); }
     }
-    media.appendChild(el('div', 'kind', p.kind));
+    medias.push(media);
+    media.appendChild(el('div', 'kind ' + (KIND_COLOUR[p.kind] || 'ink'), p.kind));
     tile.appendChild(media);
 
     var body = el('div', 'tile-body');
@@ -55,13 +75,21 @@
       body.appendChild(el('div', 'note', p.note));
     }
     tile.appendChild(body);
+    if (p.special) tile.appendChild(el('p', 'special', p.special));
     shelf.appendChild(tile);
   });
+  if (touch && clips.size) {
+    var wait = function () { if (!waiting) waiting = requestAnimationFrame(playCentral); };
+    window.addEventListener('scroll', wait, { passive: true });
+    window.addEventListener('resize', wait);
+    wait();
+  }
 
-  /* ---- The box: turns with the scroll position, tilts towards the mouse anywhere on the page ---- */
+  /* ---- The box: turns with the scroll position, tilts towards the mouse anywhere on
+     the page, and turns under a finger that moves sideways on it ---- */
   var card = document.querySelector('.box-card');
   if (!card || still) return;
-  var a = -10, tx = 0, ty = 0, raf = 0;
+  var box = card.parentElement, a = 10, tx = 0, ty = 0, raf = 0;
   function apply() {
     card.style.transform = 'rotateY(' + (a + tx).toFixed(1) + 'deg) rotateX(' + (4 + ty).toFixed(1) + 'deg)';
   }
@@ -71,9 +99,12 @@
       raf = 0;
       var vh = window.innerHeight || 0;
       if (vh < 200) return;
-      var r = card.getBoundingClientRect();
-      // Below the middle of the screen: turned right. In the middle: straight. Above: turned left.
-      var k = Math.max(-1, Math.min(1, ((r.top + r.height / 2) / vh - 0.5) * 2));
+      var r = box.getBoundingClientRect(), y = Math.max(0, window.scrollY);
+      // The box is straight once it has reached the middle of the screen, but never before a short
+      // scroll: at the top of the page it always starts turned right, to show that it is 3D.
+      // After that it turns left.
+      var straight = Math.max(y + r.top + r.height / 2 - vh / 2, vh * 0.16);
+      var k = Math.max(-1, Math.min(1, (straight - y) / vh * 2));
       // Narrow screens get a smaller turn, so the box stays inside the page.
       var next = Math.round(k * (window.innerWidth < 700 ? 18 : 34));
       if (next !== a) { a = next; apply(); }
@@ -83,7 +114,7 @@
   // Measured on the parent, because the card itself moves.
   var mouse = null;
   function tilt() {
-    var e = mouse, r = card.parentElement.getBoundingClientRect();
+    var e = mouse, r = box.getBoundingClientRect();
     mouse = null;
     if (!e || r.bottom < 0 || r.top > window.innerHeight) return;
     tx = Math.tanh((e.clientX - r.left) / r.width - 0.5) * 18;
@@ -91,11 +122,36 @@
     apply();
   }
   window.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || finger) return;
     if (!mouse) requestAnimationFrame(tilt);
     mouse = e;
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { mouse = null; tx = 0; ty = 0; apply(); });
+  // Finger or pen: sideways turns the box, the further the harder. It swings back when let go. Up and
+  // down scrolls the page as usual (touch-action in styles.css); the browser then cancels the pointer.
+  var finger = null;
+  box.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' || finger) return;
+    finger = { id: e.pointerId, x: e.clientX };
+    mouse = null;
+    card.classList.remove('released');
+    card.classList.add('held');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!finger || e.pointerId !== finger.id) return;
+    tx = Math.tanh((e.clientX - finger.x) / box.offsetWidth * 1.3) * 42;
+    apply();
+  }, { passive: true });
+  function letGo(e) {
+    if (!finger || e.pointerId !== finger.id) return;
+    finger = null; tx = 0; ty = 0;
+    card.classList.remove('held');
+    card.classList.add('released');
+    apply();
+  }
+  window.addEventListener('pointerup', letGo);
+  window.addEventListener('pointercancel', letGo);
+  card.addEventListener('transitionend', function (e) { if (e.target === card) card.classList.remove('released'); });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();

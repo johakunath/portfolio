@@ -39,10 +39,11 @@ export function serve(root, port, prefix = '') {
   });
   return new Promise(r => srv.listen(port, '127.0.0.1', () => r(srv)));
 }
-export async function launch({ webgl = false } = {}) {
-  const args = webgl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : [];
-  const browser = await pw.chromium.launch({ args });
-  const context = await browser.newContext({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 1, locale: 'de-DE', timezoneId: 'Europe/Berlin' });
+// webgl: software rendering (cloud, slow). gpu: real graphics card on a Windows PC, for 3D games.
+export async function launch({ webgl = false, gpu = false, width = 960, height = 600 } = {}) {
+  const args = gpu ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : webgl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : [];
+  const browser = await pw.chromium.launch(gpu ? { args, channel: 'chromium' } : { args });
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, locale: 'de-DE', timezoneId: 'Europe/Berlin' });
   const page = await context.newPage();
   page.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 200)));
   return { browser, context, page };
@@ -80,11 +81,12 @@ export async function recorder(page) {
     }
   };
 }
-export async function still(page, name, q = 82) {
+// q: ffmpeg JPEG quality, 2 (best) to 31.
+export async function still(page, name, q = 3) {
   const png = path.join(OUT, name + '.png');
   await page.screenshot({ path: png });
   const jpg = path.join(OUT, name + '.jpg');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '3', jpg]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=960:600:flags=lanczos', '-q:v', String(q), jpg]);
   console.log('still', jpg, fs.statSync(jpg).size);
   return jpg;
 }

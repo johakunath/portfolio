@@ -46,6 +46,8 @@ for (const size of [{ name: 'desktop' }, { name: 'phone', width: 390, height: 84
   const t = await open(size.name, size);
   check(`${t.name}: 3D figure shown`, t.state.is3d && t.state.flat === '0');
   check(`${t.name}: no sideways scrolling`, t.state.overflow <= 0, t.state.overflow);
+  await t.page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); }); await sleep(600);
+  check(`${t.name}: starts turned right`, parseFloat((await angle(t.page)).slice(8)) >= 8, await angle(t.page));
   await scrollBox(t.page, 0.5); await sleep(600);
   await t.page.screenshot({ path: path.join(out, `${t.name}.png`) });
   const seen = new Set();
@@ -68,6 +70,17 @@ for (const size of [{ name: 'desktop' }, { name: 'phone', width: 390, height: 84
       await t.page.locator('.box').screenshot({ path: path.join(out, `${t.name}-far-${far.length}.png`) });
     }
     check(`${t.name}: follows the mouse outside the box`, new Set(far).size === 4, far.join(' | '));
+  }
+  if (size.touch) {
+    await scrollBox(t.page, 0.5); await sleep(400);
+    const b = await t.page.locator('.box').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, rest = await angle(t.page);
+    const cdp = await t.page.context().newCDPSession(t.page);
+    const finger = (type, dx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: dx === undefined ? [] : [{ x: x + dx, y }] });
+    await finger('touchStart', 0);
+    for (let i = 1; i <= 10; i++) { await finger('touchMove', i * 10); await sleep(20); }
+    const held = await angle(t.page);
+    await finger('touchEnd'); await sleep(800);
+    check(`${t.name}: a finger turns the box, then it swings back`, held !== rest && await angle(t.page) === rest, `${rest} | ${held}`);
   }
   await t.page.locator('.chips').scrollIntoViewIfNeeded(); await sleep(3500);
   const first = t.page.locator('.chips li').first();

@@ -2,7 +2,8 @@
 
 Status of every shelf tile and how its media were made. The specs (size, length, codec, file size)
 are in the header of `projects.js` and in `docs/CAPTURE-PROMPT.md`; the privacy rules are in the
-prompt. Last run: 2026-12-12, cloud session, contact sheet in `docs/captures-sheet.jpg`.
+prompt. Last run: 2026-12-12, cloud session, contact sheet in `docs/captures-sheet.jpg`. Wärmewende
+Tycoon was redone on the desktop PC on 2026-12-14.
 
 ## Status
 
@@ -14,7 +15,7 @@ prompt. Last run: 2026-12-12, cloud session, contact sheet in `docs/captures-she
 | Silicon Dawn (`chip`) | yes | no | `webgl-fps.mjs` (test only) | Clip on the desktop PC |
 | Contracting concept site (`contract`) | yes | yes, 6.7 s | `contract.mjs` | |
 | Betongold Tycoon (`beton`) | yes | yes, 8.0 s | `beton.mjs` | |
-| Wärmewende Tycoon (`waerme`) | yes | yes, 8.0 s | `waerme.mjs` | |
+| Wärmewende Tycoon (`waerme`) | yes, version 2 | yes, 8.0 s, version 2 | `waerme.mjs` | Needs a GPU and the local folder `WaermewendeTycoon2` |
 | Ich will malen (`malen`) | yes | yes, 8.0 s | `malen.mjs` | |
 | Vessel (`vessel`) | yes | yes, 8.0 s | `vessel.mjs` | |
 | Wertsteigerung estimator (`value`) | yes | yes, 7.3 s | `value.mjs` | |
@@ -58,7 +59,10 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
   eight questions; the clip starts at question 5 to fit 8 seconds.
 - **Betongold Tycoon:** never record the start dialog (preset household figures). The script submits
   it first and waits for the "Neues Spiel" toast to fade.
-- **Wärmewende Tycoon:** seeds `Math.random` so the same buildings and outcomes come up each run.
+- **Wärmewende Tycoon (version 2, 3D):** made on the desktop PC. The script starts the game's dev
+  server, lets a scripted player run the company until 23 November (seeded, so the run repeats) and
+  records while the first snow falls. `node waerme.mjs clip 262 7` made the current files. The news
+  list and pop-ups are hidden because they name joke companies.
 - **Ich will malen:** sky and ground of the T. rex picture are one region. Tap points are fixed
   coordinates; re-check them if the picture or the dock changes.
 - **Vessel:** levels need 22 or more moves. The script plays the first moves off camera and records

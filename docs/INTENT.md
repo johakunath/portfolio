@@ -17,7 +17,7 @@ things himself.
 
 ## Message
 
-- An end-to-end product manager in energy and technology, ten years, Berlin.
+- An end-to-end product manager in energy and technology, 10+ years, Berlin.
 - Three modes: market translator (regulation, subsidies and unit economics into product
   decisions), product builder (builds first versions himself with agentic AI tools), adaptive
   generalist (a scale-up, a startup and a corporate, each needing a different job).
@@ -38,23 +38,24 @@ Positioning:
 ## Page, top to bottom
 
 1. **Hero with the box:** a vinyl figure of Johannes in collector's packaging, with accessories
-   (controller, snowboard, laptop, headphones, suitcase, frying pan). The box turns while scrolling
-   and tilts towards the mouse, wherever it is on the page.
+   (left: laptop, snowboard; right: headphones, controller, frying pan, suitcase). The box turns while
+   scrolling, tilts towards the mouse, wherever it is on the page, and turns under a finger.
 2. **What's in the box:** the three modes as cards.
-3. **Company strip:** Thermondo, Eigensonne, Techem, Elevion Energy (names as text until the logos
-   arrive).
+3. **Company strip:** logos of Thermondo, Eigensonne, Techem, Elevion Energy and conenergy.
 4. **Where I'm most useful:** four cards from discovery to a new product in a regulated market.
-5. **Work case:** portfolio decarbonisation roadmap, without names or screenshots. Slots for cases
+5. **Work case:** portfolio decarbonisation roadmap, without names or screenshots: three short rows with
+   a symbol each, and a timeline. Keep the text short. Slots for cases
    2 and 3.
 6. **The shelf:** side projects from `projects.js`, each a tile with a still that plays a short clip
-   on hover.
-7. **One field, three companies:** stage and role per company.
+   on hover, a coloured tag and one sentence on what makes it special.
+7. **One field, four companies:** stage, years and role per company, oldest first.
 8. **Accessories:** interests as buttons, each with its item from the box. The item turns on hover.
 9. **Say hello:** LinkedIn and GitHub.
 
 ## Content rules
 
-- Every claim has a proof on the page (a card's proof line, the case, the shelf).
+- Every claim has a proof on the page (the case, the shelf, the company section). The cards in "What's
+  in the box" carry no proof lines.
 - The work case never names the employer's customers, shows screenshots or adds numbers.
 - Shelf tiles show the product in use: no start menus, no empty states, no tool badges.
 - Private projects (finance dashboard) appear only with clearly invented demo data, or as a plain
@@ -67,15 +68,19 @@ Settled; change only when Johannes asks.
 - Palette: white ground, ink `#16161d`, turquoise `#2ec4b6` for the box and accents (yellow was
   rejected), coral for small accents only. The page is light and may be fun.
 - Type: Newsreader for headlines, Barlow for body text. The name in the navigation is Barlow 600.
-- The box: turned to the right when it enters from the bottom of the screen, straight in the
-  middle, turned to the left as it leaves at the top. Smaller angle on phones. The accessories
+- The box: always turned slightly to the right at the top of the page, so that it reads as 3D at once.
+  Straight in the middle of the screen, turned to the left as it leaves at the top. Smaller angle on
+  phones. No item may hide another or stick out over the edge of the box when it is straight. The accessories
   have different sizes.
 - Cards lift on hover, with an outline and a shadow.
 - "Where I'm most useful" has four cards at most.
 - No project counts anywhere, because the numbers change.
-- The company section is headed "One field, three different companies". Never "the same job".
+- The company section is headed "One field, four different companies". Never "the same job".
+- On touch screens only the shelf clips in the middle third of the screen play. With a mouse: on hover.
+- Shelf tags use the three bar colours of "What's in the box": coral for energy tools and concepts,
+  turquoise for apps, ink for games.
 - Tool names (Claude Code, Codex) appear in the "Product builder" card only. Never in the work
-  case, the company section or the shelf tiles. That card cites only the shelf as proof.
+  case, the company section or the shelf tiles.
 - Empty content slots are left out of the live page. No bracket placeholders.
 
 ## Rejected directions
@@ -109,4 +114,7 @@ Do not bring these back.
 | 2026-12-14 | The figure's head follows six toy-style pictures Johannes made of himself (front, sides, back, half-turned). An earlier version with a realistic face was dropped. Johannes then set jaw, chin, smile, hair and colours himself with sliders | The realistic one looked older and less like him. The pictures alone came out with a narrow, uneven jaw and no smile |
 | 2026-12-14 | Controller instead of the notebook, suitcase instead of the Berlin tower, wooden dolls for family. The accessory buttons show the same 3D items instead of icons | Johannes' choice: the items stand for games, travel and family |
 | 2026-12-14 | The box follows the mouse anywhere on the page, not only over the box | Johannes' request. The vertical tilt is small so the window does not cover the name |
+| 2026-12-14 | No proof lines in the three cards; nymoen strategieberatung as fourth company; tags top right in the bar colours; one special sentence per project | Johannes' feedback on the live page |
+| 2026-12-14 | Wärmewende Tycoon shows only version 2 (3D), without a link until it is online | Johannes' request. Version 1 stays online but is no longer linked |
+| 2026-12-14 | The box starts turned right and follows a finger; items rearranged; clips on touch screens play only in the middle of the screen; two subtitles shortened | Johannes' test on the tablet: the box looked flat at first, the left side was crowded, and all clips moved at once |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |
