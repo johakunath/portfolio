@@ -17,7 +17,6 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
-- [ ] Face of the 3D figure: choose the settings with the face sliders (file from the chat) and send the copied line. An agent then builds them into the figure
 - [ ] Check on the live page, desktop and phone: box rotation direction, accessory sizes, turquoise shade
 
 ## Captures
