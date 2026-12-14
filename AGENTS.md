@@ -24,7 +24,7 @@ but unfinished and carries `noindex` until launch. Why it exists and what it mus
 | `index.html` | All page content. Open slots are HTML comments that point to `TODO.md` |
 | `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow, Newsreader; SIL OFL) |
 | `projects.js` | The shelf: one entry per project (title, text, kind, still, clip, link, repo) |
-| `main.js` | Renders the shelf, plays a clip on hover (or in view on touch screens), turns the box while scrolling |
+| `main.js` | Renders the shelf, plays a clip on hover (or in view on touch screens), turns the box with the scroll and the mouse |
 | `figure3d.js` | The 3D figure and items in the box and on the accessory buttons: load after the page, then replace the flat pictures. How it works is explained at the top of the file |
 | `assets/box/` | Figure and accessories: `figure.glb` and `items.glb` in 3D, one flat `.webp` per object as the fallback |
 | `assets/lib/` | Trimmed three.js for `figure3d.js`, with its license. Rebuild steps: `tools/figure/lib-entry.js` |

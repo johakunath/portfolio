@@ -38,7 +38,8 @@ Positioning:
 ## Page, top to bottom
 
 1. **Hero with the box:** a vinyl figure of Johannes in collector's packaging, with accessories
-   (controller, snowboard, laptop, headphones, suitcase, frying pan). The box turns while scrolling.
+   (controller, snowboard, laptop, headphones, suitcase, frying pan). The box turns while scrolling
+   and tilts towards the mouse, wherever it is on the page.
 2. **What's in the box:** the three modes as cards.
 3. **Company strip:** Thermondo, Eigensonne, Techem, Elevion Energy (names as text until the logos
    arrive).
@@ -107,4 +108,5 @@ Do not bring these back.
 | 2026-12-14 | The box holds a real 3D figure and 3D accessories that turn with it | The flat picture looked like cardboard when the box turned. It is still shown first and stays with reduced motion, data saver, no WebGL or a failed load |
 | 2026-12-14 | The figure's head follows six toy-style pictures Johannes made of himself (front, sides, back, half-turned). An earlier version with a realistic face was dropped | It looked older, too realistic and less like him |
 | 2026-12-14 | Controller instead of the notebook, suitcase instead of the Berlin tower, wooden dolls for family. The accessory buttons show the same 3D items instead of icons | Johannes' choice: the items stand for games, travel and family |
+| 2026-12-14 | The box follows the mouse anywhere on the page, not only over the box | Johannes' request. The vertical tilt is small so the window does not cover the name |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |

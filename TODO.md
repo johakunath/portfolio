@@ -17,6 +17,7 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
+- [ ] Face of the 3D figure: choose the settings with the face sliders (file from the chat) and send the copied line. An agent then builds them into the figure
 - [ ] Check on the live page, desktop and phone: box rotation direction, accessory sizes, turquoise shade
 
 ## Captures
@@ -49,6 +50,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-14: The box follows the mouse anywhere on the page
 - 2026-12-14: Real 3D figure and accessories in the box and on the accessory buttons (`figure3d.js`); flat pictures stay as the fallback. Berlin button became Travel
 - 2026-12-13: Planning chat handed over: positioning, design rules and rejected directions in `docs/INTENT.md`; work case and backlog rules in `AGENTS.md`
 - 2026-12-12: Stills for Recipe Compass and Toy Kart Racer; hover clips for nine projects (iSFP-Schnellcheck, Kiezradar, Contracting site, Betongold Tycoon, Wärmewende Tycoon, Ich will malen, Vessel, Wertsteigerung estimator, Recipe Compass). Capture scripts in `tools/capture/`
