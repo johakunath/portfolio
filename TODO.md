@@ -26,10 +26,7 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 Status per project and the how-to: `docs/CAPTURES.md`.
 
-- [ ] Johannes: record about ten seconds of play on the PC for Ruinenstadt Berlin, Silicon Dawn and Toy Kart Racer (OBS Studio or Xbox Game Bar, Win+Alt+R) and drop the videos into a chat. An agent encodes them and opens the pull request
-- [ ] Winzig im Altbau: still and clip, once it has a repo or Johannes sends a recording
 - [ ] Finance dashboard: still only after the app has a demo mode with invented data (work in its own repo); until then the tile stays plain
-- [ ] Agent: Toy Kart Racer still is a crop of an older PC screenshot; replace it with a frame from the new recording
 
 ## Before the link goes on LinkedIn
 
@@ -53,6 +50,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-14: Clips for Ruinenstadt Berlin, Silicon Dawn, Toy Kart Racer and Winzig im Altbau, with new stills for all but Silicon Dawn. Filmed by scripts on the desktop PC, no recording by hand needed
 - 2026-12-14: Tablet feedback: box starts turned right and follows a finger, items rearranged, only clips in the middle of the screen play on touch screens, LinkedIn and GitHub logos
 - 2026-12-14: Feedback round on the page: company logos, years per company, nymoen strategieberatung added, coloured tags, one special sentence per project, Wärmewende Tycoon shows version 2
 - 2026-12-14: The box follows the mouse anywhere on the page
