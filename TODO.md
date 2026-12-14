@@ -49,7 +49,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
-- 2026-12-14: Real 3D figure in the box (`figure3d.js`); the flat picture stays as the fallback
+- 2026-12-14: Real 3D figure and accessories in the box and on the accessory buttons (`figure3d.js`); flat pictures stay as the fallback. Berlin button became Travel
 - 2026-12-13: Planning chat handed over: positioning, design rules and rejected directions in `docs/INTENT.md`; work case and backlog rules in `AGENTS.md`
 - 2026-12-12: Stills for Recipe Compass and Toy Kart Racer; hover clips for nine projects (iSFP-Schnellcheck, Kiezradar, Contracting site, Betongold Tycoon, Wärmewende Tycoon, Ich will malen, Vessel, Wertsteigerung estimator, Recipe Compass). Capture scripts in `tools/capture/`
 - 2026-12-12: Agent docs (`AGENTS.md`, `CLAUDE.md`), `docs/INTENT.md`, `docs/CAPTURES.md`

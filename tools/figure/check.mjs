@@ -1,5 +1,5 @@
-// Checks the 3D figure in the box at desktop and phone size, and that the flat picture stays
-// without WebGL, with reduced motion and when the model is missing.
+// Checks the 3D figure and items in the box and on the accessory buttons at desktop and phone size, and
+// that the flat pictures stay without WebGL, with reduced motion and when a model is missing.
 // Run: node tools/figure/check.mjs [folder for the screenshots]
 // Playwright is found as in tools/capture/lib.mjs; needs a real GPU.
 import fs from 'node:fs';
@@ -29,7 +29,7 @@ async function open(name, { width = 1440, height = 900, dpr = 1, gpu = true, tou
   const state = await page.evaluate(() => ({
     is3d: document.querySelector('.box-card').classList.contains('has-3d'),
     flat: getComputedStyle(document.querySelector('.box-figure')).opacity,
-    canvas: !!document.querySelector('.box-figure3d'),
+    canvas: !!document.querySelector('.box-3d'),
     overflow: document.documentElement.scrollWidth - innerWidth,
   }));
   return { name, browser, page, errors, requests, state };
@@ -62,6 +62,14 @@ for (const size of [{ name: 'desktop' }, { name: 'phone', width: 390, height: 84
     await t.page.locator('.box').screenshot({ path: path.join(out, `${t.name}-pointer.png`) });
     check(`${t.name}: pointer tilt`, !seen.has(await angle(t.page)), await angle(t.page));
   }
+  await t.page.locator('.chips').scrollIntoViewIfNeeded(); await sleep(3500);
+  const first = t.page.locator('.chips li').first();
+  check(`${t.name}: 3D items on the buttons`, await t.page.locator('.chips .has-3d canvas').count() === 6);
+  const still = await first.locator('canvas').evaluate((c) => c.toDataURL());
+  if (size.touch) await first.tap(); else { const b = await first.boundingBox(); await t.page.mouse.move(b.x + b.width * 0.9, b.y + b.height * 0.4); }
+  await sleep(400);
+  check(`${t.name}: item turns on ${size.touch ? 'tap' : 'hover'}`, still !== await first.locator('canvas').evaluate((c) => c.toDataURL()));
+  await t.page.locator('.chips').screenshot({ path: path.join(out, `${t.name}-buttons.png`) });
   check(`${t.name}: no console errors`, !t.errors.length, t.errors.join('\n'));
   await t.browser.close();
 }
@@ -69,7 +77,8 @@ for (const size of [{ name: 'desktop' }, { name: 'phone', width: 390, height: 84
 for (const [name, opts, downloads] of [
   ['no WebGL', { gpu: false }, false],
   ['reduced motion', { motion: 'reduce' }, false],
-  ['model missing', { block: '**/figure.glb' }, true],
+  ['figure missing', { block: '**/figure.glb' }, true],
+  ['items missing', { block: '**/items.glb' }, true],
 ]) {
   const t = await open(name, opts);
   check(`${name}: flat figure stays`, !t.state.is3d && t.state.flat === '1' && !t.state.canvas);
@@ -77,6 +86,10 @@ for (const [name, opts, downloads] of [
     check(`${name}: nothing extra downloaded`, !t.requests.some((r) => /glb|three/.test(r)));
     check(`${name}: no console errors`, !t.errors.length, t.errors.join('\n'));
   }
+  await t.page.locator('.chips').scrollIntoViewIfNeeded(); await sleep(1500);
+  const buttons = await t.page.evaluate(() => [...document.querySelectorAll('.chips img')].every((i) => i.complete && i.naturalWidth && (getComputedStyle(i).visibility === 'visible' || i.closest('.has-3d').querySelector('canvas'))));
+  check(`${name}: every button shows its item`, buttons);
+  await t.page.locator('.box').scrollIntoViewIfNeeded();
   await t.page.locator('.box').screenshot({ path: path.join(out, `fallback-${name.replace(/ /g, '-')}.png`) });
   await t.browser.close();
 }

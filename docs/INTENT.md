@@ -38,7 +38,7 @@ Positioning:
 ## Page, top to bottom
 
 1. **Hero with the box:** a vinyl figure of Johannes in collector's packaging, with accessories
-   (notebook, snowboard, headphones, frying pan, laptop, a tower for Berlin). The box turns while scrolling.
+   (controller, snowboard, laptop, headphones, suitcase, frying pan). The box turns while scrolling.
 2. **What's in the box:** the three modes as cards.
 3. **Company strip:** Thermondo, Eigensonne, Techem, Elevion Energy (names as text until the logos
    arrive).
@@ -48,7 +48,7 @@ Positioning:
 6. **The shelf:** side projects from `projects.js`, each a tile with a still that plays a short clip
    on hover.
 7. **One field, three companies:** stage and role per company.
-8. **Accessories:** interests as chips.
+8. **Accessories:** interests as buttons, each with its item from the box. The item turns on hover.
 9. **Say hello:** LinkedIn and GitHub.
 
 ## Content rules
@@ -72,7 +72,7 @@ Settled; change only when Johannes asks.
 - Cards lift on hover, with an outline and a shadow.
 - "Where I'm most useful" has four cards at most.
 - No project counts anywhere, because the numbers change.
-- The company section is headed "One field, three very different companies". Never "the same job".
+- The company section is headed "One field, three different companies". Never "the same job".
 - Tool names (Claude Code, Codex) appear in the "Product builder" card only. Never in the work
   case, the company section or the shelf tiles. That card cites only the shelf as proof.
 - Empty content slots are left out of the live page. No bracket placeholders.
@@ -104,5 +104,7 @@ Do not bring these back.
 | 2026-12-12 | Fonts are self-hosted | A German site then sends no requests to Google |
 | 2026-12-12 | The page carries `noindex` | Until the launch checklist in `TODO.md` is done |
 | 2026-12-12 | The link goes on LinkedIn only after launch | Johannes adds it himself once the checklist is done |
-| 2026-12-14 | The box holds a real 3D figure that turns with it; the accessories stay flat | The flat picture looked like cardboard when the box turned. It is still shown first and stays with reduced motion, data saver, no WebGL or a failed load |
+| 2026-12-14 | The box holds a real 3D figure and 3D accessories that turn with it | The flat picture looked like cardboard when the box turned. It is still shown first and stays with reduced motion, data saver, no WebGL or a failed load |
+| 2026-12-14 | The figure has Johannes' real face shape, in a toy look | The first version followed the old drawing and did not look like him |
+| 2026-12-14 | Controller instead of the notebook, suitcase instead of the Berlin tower, wooden dolls for family. The accessory buttons show the same 3D items instead of icons | Johannes' choice: the items stand for games, travel and family |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |

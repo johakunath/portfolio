@@ -54,19 +54,19 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);lin
 .box-top{display:flex;flex-direction:column;align-items:center;gap:7px}
 .box-hole{width:56px;height:16px;border-radius:999px;background:#fff}
 .box-name{font-family:var(--serif);font-size:7cqw;line-height:1}
-.box-note{text-align:center;font-size:max(11px,3.8cqw);font-weight:500;line-height:1.35}
+.box-note{text-align:center;text-wrap:balance;margin:0 -4%;font-size:max(11px,3.8cqw);font-weight:500;line-height:1.35}
 .box-panel{left:28%;top:20%;width:44%;height:60%;transform:translateZ(26px);background:#e9fbf8;border-radius:14px}
-.box-figure{left:27%;top:18.5%;width:46%;height:63%;object-fit:contain;transform:translateZ(76px);filter:drop-shadow(0 14px 16px rgba(22,22,29,.28))}
-.box-figure3d{left:10%;top:13%;width:80%;height:74%;opacity:0;transform:translateZ(76px);filter:drop-shadow(0 14px 16px rgba(22,22,29,.28));pointer-events:none}
-.box-figure,.box-figure3d{transition:opacity .3s}
-.has-3d .box-figure{opacity:0}
-.has-3d .box-figure3d{opacity:1}
+.box-figure{left:27%;top:20.5%;width:46%;height:61%;object-fit:contain;transform:translateZ(76px);filter:drop-shadow(0 14px 16px rgba(22,22,29,.28))}
+.box-3d{left:-14%;top:13%;width:128%;height:74%;opacity:0;transform:translateZ(76px);filter:drop-shadow(0 12px 14px rgba(22,22,29,.28));pointer-events:none}
+.box-3d,.box-card [data-item]{transition:opacity .3s}
+.has-3d .box-3d{opacity:1}
+.box-card.has-3d [data-item]{opacity:0}
 .acc{filter:drop-shadow(0 10px 12px rgba(22,22,29,.3))}
-.acc.notebook{left:9%;top:21%;width:13%;transform:translateZ(44px) rotate(-6deg)}
-.acc.snowboard{left:7%;top:34%;height:41%;transform:translateZ(104px) rotate(7deg)}
-.acc.laptop{left:1.5%;top:65.5%;width:27%;transform:translateZ(118px)}
+.acc.controller{left:5.5%;top:22%;width:19.5%;transform:translateZ(56px) rotate(-4deg)}
+.acc.snowboard{left:7%;top:35%;height:39%;transform:translateZ(48px) rotate(7deg)}
+.acc.laptop{left:1.5%;top:64%;width:25%;transform:translateZ(112px)}
 .acc.headphones{right:8%;top:21.5%;width:14%;transform:translateZ(96px)}
-.acc.tower{right:7.5%;top:33%;height:33%;transform:translateZ(40px)}
+.acc.suitcase{right:6%;top:40%;width:19%;transform:translateZ(58px) rotate(3deg)}
 .acc.pan{right:4.5%;top:66.5%;width:19%;transform:translateZ(108px)}
 .box-bubble{left:4%;right:4%;top:21%;height:61%;border-radius:26px;transform:translateZ(132px);background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 45%,rgba(255,255,255,.26));border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(22,22,29,.14);pointer-events:none}
 
@@ -140,8 +140,13 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);lin
 .band .card h3{font-size:30px}
 
 /* accessories */
-.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
-.chips li{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--soft);font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.chips li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 16px;border-radius:18px;background:var(--soft);font-weight:500;cursor:default}
+.item{position:relative;width:112px;height:112px;filter:drop-shadow(0 8px 8px rgba(22,22,29,.2))}
+.item img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;transition:transform .25s ease-out}
+.chips li:hover .item img{transform:rotate(-7deg)}
+.item canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips .has-3d img{visibility:hidden}
 
 /* closing */
 .closing{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between;padding-top:88px;padding-bottom:64px}
@@ -149,14 +154,18 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);lin
 .closing p{color:var(--muted)}
 footer.wrap{padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 
+@media (max-width:900px){
+  .chips{grid-template-columns:repeat(3,1fr)}
+}
 @media (max-width:560px){
   .section{padding-top:64px}
   .hero{padding-top:24px;padding-bottom:56px}
   .card{padding:22px}
   .box{flex-basis:290px;max-width:290px}
+  .item{width:84px;height:84px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lift,.box-card,.tile-media video{transition:none}
-  .lift:hover{transform:none}
+  .lift,.box-card,.tile-media video,.item img{transition:none}
+  .lift:hover,.chips li:hover .item img{transform:none}
 }

@@ -25,8 +25,8 @@ but unfinished and carries `noindex` until launch. Why it exists and what it mus
 | `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow, Newsreader; SIL OFL) |
 | `projects.js` | The shelf: one entry per project (title, text, kind, still, clip, link, repo) |
 | `main.js` | Renders the shelf, plays a clip on hover (or in view on touch screens), turns the box while scrolling |
-| `figure3d.js` | The 3D figure in the box: loads after the page, then replaces the flat picture. How it works is explained at the top of the file |
-| `assets/box/` | Vinyl figure (`figure.webp` flat, `figure.glb` 3D) and accessories of the hero box |
+| `figure3d.js` | The 3D figure and items in the box and on the accessory buttons: load after the page, then replace the flat pictures. How it works is explained at the top of the file |
+| `assets/box/` | Figure and accessories: `figure.glb` and `items.glb` in 3D, one flat `.webp` per object as the fallback |
 | `assets/lib/` | Trimmed three.js for `figure3d.js`, with its license. Rebuild steps: `tools/figure/lib-entry.js` |
 | `assets/shots/`, `assets/clips/` | Project stills (960x600 JPEG) and hover clips (960x600 MP4) |
 | `assets/logos/` | Empty until the official company logos arrive (see `TODO.md`) |

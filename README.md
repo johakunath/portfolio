@@ -9,7 +9,7 @@ Personal site of Johannes Kunath. Static files, no build step, served by GitHub 
 | `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow and Newsreader, SIL Open Font License) |
 | `projects.js` | The shelf: one entry per project, with still, clip and link |
 | `main.js` | Renders the shelf and turns the box while scrolling |
-| `figure3d.js` | The 3D figure in the box, shown once it has loaded |
+| `figure3d.js` | The 3D figure and items, shown once they have loaded |
 | `assets/` | Box figure and accessories, project stills, clips, logos |
 | `TODO.md` | Backlog: open items, who does them, what is done |
 | `AGENTS.md` | Guide and rules for AI coding agents (`CLAUDE.md` imports it) |
