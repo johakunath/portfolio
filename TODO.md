@@ -10,9 +10,8 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 ## Content (Johannes)
 
-- [ ] Complete logo files for Techem and Elevion Energy (the first ones were cut off at the edge). The strip shows these two names as text until then
-- [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne and conenergy before launch, and for the two above
-- [ ] Check the one-sentence notes on the shelf tiles (`special` in `projects.js`). They are drafts taken from each project's own description; replace them where something else taught you more
+- [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne, Techem, Elevion Energy and conenergy before launch
+- [ ] Agent interviews Johannes about what each project taught them, one project at a time, then rewrites the sentence on its tile (`special` in `projects.js`). Until then the sentences are drafts taken from each project's own description
 - [ ] Find a better name for the iSFP-Schnellcheck app
 - [ ] Wärmewende Tycoon: decide when version 2 (3D) may go online. The tile shows it already, with "In progress" instead of a link
 - [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
@@ -55,7 +54,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 ## Done
 
 - 2026-12-14: Tablet feedback: box starts turned right and follows a finger, items rearranged, only clips in the middle of the screen play on touch screens, LinkedIn and GitHub logos
-- 2026-12-14: Feedback round on the page: logos for Thermondo, Eigensonne and conenergy, years per company, nymoen strategieberatung added, coloured tags, one special sentence per project, Wärmewende Tycoon shows version 2
+- 2026-12-14: Feedback round on the page: company logos, years per company, nymoen strategieberatung added, coloured tags, one special sentence per project, Wärmewende Tycoon shows version 2
 - 2026-12-14: The box follows the mouse anywhere on the page
 - 2026-12-14: Real 3D figure and accessories in the box and on the accessory buttons (`figure3d.js`); flat pictures stay as the fallback. Berlin button became Travel
 - 2026-12-13: Planning chat handed over: positioning, design rules and rejected directions in `docs/INTENT.md`; work case and backlog rules in `AGENTS.md`

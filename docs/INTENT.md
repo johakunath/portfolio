@@ -41,8 +41,7 @@ Positioning:
    (left: laptop, snowboard; right: headphones, controller, frying pan, suitcase). The box turns while
    scrolling, tilts towards the mouse, wherever it is on the page, and turns under a finger.
 2. **What's in the box:** the three modes as cards.
-3. **Company strip:** logos of Thermondo, Eigensonne and conenergy; Techem and Elevion Energy as text
-   until their complete logo files arrive.
+3. **Company strip:** logos of Thermondo, Eigensonne, Techem, Elevion Energy and conenergy.
 4. **Where I'm most useful:** four cards from discovery to a new product in a regulated market.
 5. **Work case:** portfolio decarbonisation roadmap, without names or screenshots: three short rows with
    a symbol each, and a timeline. Keep the text short. Slots for cases
