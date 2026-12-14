@@ -38,7 +38,8 @@ learnings in `docs/CAPTURES.md`; add a script for any new project and update its
 5. 3D and WebGL games: start Chromium with software rendering
    (`--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`). If the result
    runs below about 15 frames per second or shows rendering faults, do not ship the clip. Make
-   the still only and mark the project "needs capture on the desktop PC" in the report.
+   the still only and mark the project "needs capture on the desktop PC" in the report. On that PC,
+   film the game picture by picture instead (`docs/CAPTURES.md`).
 6. Open every still and at least three frames of every clip and look at them before you commit.
 
 ## Privacy rules, no exceptions

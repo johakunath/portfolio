@@ -90,6 +90,26 @@ export async function still(page, name, q = 3) {
   console.log('still', jpg, fs.statSync(jpg).size);
   return jpg;
 }
+// For games that are filmed picture by picture: save one picture (base64 JPEG) as out/<dir>/<shot>-NNN.jpg ...
+export function frame(dir, shot, n, data) {
+  fs.mkdirSync(path.join(OUT, dir), { recursive: true });
+  fs.writeFileSync(path.join(OUT, dir, `${shot}-${String(n).padStart(3, '0')}.jpg`), Buffer.from(data, 'base64'));
+}
+// ... and cut the pictures into a clip. shots: [['name', first, last], ...], 30 pictures a second.
+export function cut(name, dir, shots, crf = 30) {
+  const list = path.join(OUT, dir, 'list.txt'), mp4 = path.join(OUT, name + '.mp4');
+  fs.writeFileSync(list, shots.flatMap(([s, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => `file '${s}-${String(a + i).padStart(3, '0')}.jpg'\nduration 0.0333333`)).join('\n'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-r', '30', '-f', 'concat', '-safe', '0', '-i', list,
+    '-vf', 'fps=30,scale=960:600:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv',
+    '-c:v', 'libx264', '-preset', 'veryslow', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', '-an', mp4]);
+  console.log('clip', mp4, fs.statSync(mp4).size);
+}
+// One picture of a shot as the cover still.
+export function cover(name, dir, shot, n, q = 3) {
+  const jpg = path.join(OUT, name + '.jpg');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(OUT, dir, `${shot}-${String(n).padStart(3, '0')}.jpg`), '-vf', 'scale=960:600:flags=lanczos', '-q:v', String(q), jpg]);
+  console.log('still', jpg, fs.statSync(jpg).size);
+}
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Measure requestAnimationFrame rate over ms
 export async function fps(page, ms = 2000) {

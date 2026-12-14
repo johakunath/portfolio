@@ -2,8 +2,8 @@
 
 Status of every shelf tile and how its media were made. The specs (size, length, codec, file size)
 are in the header of `projects.js` and in `docs/CAPTURE-PROMPT.md`; the privacy rules are in the
-prompt. Last run: 2026-12-12, cloud session, contact sheet in `docs/captures-sheet.jpg`. Wärmewende
-Tycoon was redone on the desktop PC on 2026-12-14.
+prompt. Last run: 2026-12-14, desktop PC, the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`).
+Contact sheet of the first four in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud session.
 
 ## Status
 
@@ -11,8 +11,8 @@ Tycoon was redone on the desktop PC on 2026-12-14.
 |---|---|---|---|---|
 | iSFP-Schnellcheck (`isfp`) | yes | yes, 7.6 s | `isfp.mjs` | |
 | Köpenick Kiezradar (`radar`) | yes | yes, 7.2 s | `radar.mjs` | Feed changes daily: check frames for personal names on every re-capture |
-| Ruinenstadt Berlin (`ruin`) | yes | no | `webgl-fps.mjs` (test only) | Clip on the desktop PC |
-| Silicon Dawn (`chip`) | yes | no | `webgl-fps.mjs` (test only) | Clip on the desktop PC |
+| Ruinenstadt Berlin (`ruin`) | yes | yes, 6.6 s | `ruin.mjs`, `ruin-page.js` | Needs a GPU |
+| Silicon Dawn (`chip`) | yes | yes, 7.0 s | `chip.mjs` (clip only) | Needs a GPU |
 | Contracting concept site (`contract`) | yes | yes, 6.7 s | `contract.mjs` | |
 | Betongold Tycoon (`beton`) | yes | yes, 8.0 s | `beton.mjs` | |
 | Wärmewende Tycoon (`waerme`) | yes, version 2 | yes, 8.0 s, version 2 | `waerme.mjs` | Needs a GPU and the local folder `WaermewendeTycoon2` |
@@ -20,19 +20,29 @@ Tycoon was redone on the desktop PC on 2026-12-14.
 | Vessel (`vessel`) | yes | yes, 8.0 s | `vessel.mjs` | |
 | Wertsteigerung estimator (`value`) | yes | yes, 7.3 s | `value.mjs` | |
 | Recipe Compass (`recipe`) | yes | yes, 8.0 s | `recipe.mjs` | AI answer is stubbed (see below) |
-| Winzig im Altbau (`winzig`) | no | no | | No repo in `projects.js` yet; needs one, or captures from Johannes |
-| Toy Kart Racer (`kart`) | yes, from a PC screenshot | no | `kart-still.py` | Clip on the desktop PC |
+| Winzig im Altbau (`winzig`) | yes | yes, 6.6 s | `winzig.mjs`, `WinzigFilm.cs` | Needs a GPU, Unity and the local folder `Winzig im Altbau` |
+| Toy Kart Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
 | Finance dashboard (`finance`) | no | no | | Needs a demo mode with invented data first, built in its own repo |
 
-Stills that existed before 2026-12-12 (all except Recipe Compass and Toy Kart Racer) were not
-re-made; their origin is not recorded.
+The stills of `isfp`, `radar`, `chip`, `contract`, `beton`, `malen`, `vessel` and `value` are older than
+2026-12-12; their origin is not recorded.
 
-## Desktop PC captures (Johannes)
+## 3D games: filmed picture by picture on the desktop PC
 
-The cloud has no GPU, so these need the PC: clips for Ruinenstadt Berlin, Silicon Dawn and Toy Kart
-Racer. Easiest way: start the game, record about ten seconds of real play with OBS Studio (free) or
-the Xbox Game Bar (Win+Alt+R), and drop the video file into a chat. An agent then cuts and encodes
-it to the spec and opens the pull request.
+The cloud has no GPU, so the 3D games need a session on the PC. Nobody has to play or record: a script
+drives the real game, hides its display, sets a camera and saves one 1920x1200 picture per step, 30 for
+each second of the clip. `cut()` in `lib.mjs` turns the pictures into the clip, `cover()` one of them into
+the still. The speed of the PC therefore does not matter, and a run repeats closely.
+
+- Places, models, effects and game rules are the games' own. Staged are the camera, a little more light,
+  and who starts where.
+- Nothing is changed in the game folders. Changes the filming needs happen in the browser
+  (Ruinenstadt), in a script outside the project (Toy Kart Racer) or in a private copy (Winzig).
+- Run one game at a time. `GODOT` and `UNITY` point to the installed programs, `PROJECTS_DIR` to the
+  folder with the games if this checkout is not next to them.
+- In the cloud `webgl-fps.mjs` measures how fast a WebGL game runs there. Ruinenstadt and Silicon Dawn:
+  about 4 pictures a second, too slow for a clip (limit 15).
+- In a git worktree Playwright may be missing: `npm i playwright` in `tools/capture/` (git-ignored) helps.
 
 ## How a capture run works
 
@@ -70,7 +80,14 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
 - **iSFP-Schnellcheck:** step 01 shows a placeholder street address in the form; keep it out of frame.
 - **Contracting site:** footer and contact block show an e-mail and a street address; the clip
   stays at the top and uses the design switcher.
-- **3D games:** `node webgl-fps.mjs <repo> dist '<query>' <name> <wait ms>` measures the frame rate
-  under SwiftShader. Both were about 4 fps (limit for a clip: 15).
-- **Toy Kart Racer:** the still is cropped from `docs/img/moment-wohnzimmer.png` in the toy-racer
-  repo by `kart-still.py`, which also cuts the player name label (it showed a brand name).
+- **Ruinenstadt Berlin:** four fights at four landmarks (World Clock, Brandenburg Gate, Memorial Church,
+  Spreepark). Drawing and saving must happen in one step, or the picture is black. Readable text is only
+  the game's own signs. The still is the World Clock next to the TV tower (shot
+  `still` in the script).
+- **Silicon Dawn:** the game's automatic player builds the whole campaign, shown as a time-lapse. The
+  news list would tint the picture during heatwaves, so the script empties it.
+- **Toy Kart Racer:** only the paper animals drive, and the name labels are hidden. The jump is filmed at
+  half speed (`fps: 60`).
+- **Winzig im Altbau:** runs in a copy of the project under another product name, because the game saves to
+  a folder named after the product. The cat only walks past: its hunting pose does not look right from
+  below, and the game shows a "!" over it.

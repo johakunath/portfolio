@@ -117,4 +117,5 @@ Do not bring these back.
 | 2026-12-14 | No proof lines in the three cards; nymoen strategieberatung as fourth company; tags top right in the bar colours; one special sentence per project | Johannes' feedback on the live page |
 | 2026-12-14 | Wärmewende Tycoon shows only version 2 (3D), without a link until it is online | Johannes' request. Version 1 stays online but is no longer linked |
 | 2026-12-14 | The box starts turned right and follows a finger; items rearranged; clips on touch screens play only in the middle of the screen; two subtitles shortened | Johannes' test on the tablet: the box looked flat at first, the left side was crowded, and all clips moved at once |
+| 2026-12-14 | Clips of the 3D games are filmed by scripts, picture by picture, with a staged camera. Only the games' own places, models and effects are shown | Johannes does not have to play or record, and each clip can be made again. Replaces the plan of 2026-12-12 to record them by hand |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |
