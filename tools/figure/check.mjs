@@ -61,6 +61,13 @@ for (const size of [{ name: 'desktop' }, { name: 'phone', width: 390, height: 84
     await t.page.mouse.move(b.x + b.width * 0.1, b.y + b.height * 0.1); await sleep(600);
     await t.page.locator('.box').screenshot({ path: path.join(out, `${t.name}-pointer.png`) });
     check(`${t.name}: pointer tilt`, !seen.has(await angle(t.page)), await angle(t.page));
+    const far = [];
+    for (const [x, y] of [[20, 450], [1420, 450], [700, 20], [700, 880]]) {
+      await t.page.mouse.move(x, y); await sleep(500);
+      far.push(await angle(t.page));
+      await t.page.locator('.box').screenshot({ path: path.join(out, `${t.name}-far-${far.length}.png`) });
+    }
+    check(`${t.name}: follows the mouse outside the box`, new Set(far).size === 4, far.join(' | '));
   }
   await t.page.locator('.chips').scrollIntoViewIfNeeded(); await sleep(3500);
   const first = t.page.locator('.chips li').first();

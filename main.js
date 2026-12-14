@@ -58,7 +58,7 @@
     shelf.appendChild(tile);
   });
 
-  /* ---- The box: turns with the scroll position, tilts with the pointer ---- */
+  /* ---- The box: turns with the scroll position, tilts towards the mouse anywhere on the page ---- */
   var card = document.querySelector('.box-card');
   if (!card || still) return;
   var a = -10, tx = 0, ty = 0, raf = 0;
@@ -79,13 +79,23 @@
       if (next !== a) { a = next; apply(); }
     });
   }
-  card.addEventListener('mousemove', function (e) {
-    var r = card.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 24;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * -18;
+  // Distance from the middle of the box in box widths and heights. Far away the tilt levels off.
+  // Measured on the parent, because the card itself moves.
+  var mouse = null;
+  function tilt() {
+    var e = mouse, r = card.parentElement.getBoundingClientRect();
+    mouse = null;
+    if (!e || r.bottom < 0 || r.top > window.innerHeight) return;
+    tx = Math.tanh((e.clientX - r.left) / r.width - 0.5) * 18;
+    ty = Math.tanh((e.clientY - r.top) / r.height - 0.5) * -5;
     apply();
-  });
-  card.addEventListener('mouseleave', function () { tx = 0; ty = 0; apply(); });
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    if (!mouse) requestAnimationFrame(tilt);
+    mouse = e;
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { mouse = null; tx = 0; ty = 0; apply(); });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
