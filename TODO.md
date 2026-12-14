@@ -17,7 +17,6 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
-- [ ] Six new toy-style pictures of the figure's head (front, both sides, back, two half-turned). An agent then rebuilds the 3D head from them
 - [ ] Check on the live page, desktop and phone: box rotation direction, accessory sizes, turquoise shade
 
 ## Captures

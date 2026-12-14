@@ -105,6 +105,6 @@ Do not bring these back.
 | 2026-12-12 | The page carries `noindex` | Until the launch checklist in `TODO.md` is done |
 | 2026-12-12 | The link goes on LinkedIn only after launch | Johannes adds it himself once the checklist is done |
 | 2026-12-14 | The box holds a real 3D figure and 3D accessories that turn with it | The flat picture looked like cardboard when the box turned. It is still shown first and stays with reduced motion, data saver, no WebGL or a failed load |
-| 2026-12-14 | The figure stays playful and toy-like, following the flat drawing. A version with a realistic face was tried and dropped | It looked older, too realistic and less like Johannes |
+| 2026-12-14 | The figure's head follows six toy-style pictures Johannes made of himself (front, sides, back, half-turned). An earlier version with a realistic face was dropped | It looked older, too realistic and less like him |
 | 2026-12-14 | Controller instead of the notebook, suitcase instead of the Berlin tower, wooden dolls for family. The accessory buttons show the same 3D items instead of icons | Johannes' choice: the items stand for games, travel and family |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |
