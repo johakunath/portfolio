@@ -6,8 +6,8 @@ points to, it replaces a handover. `CLAUDE.md` imports this file.
 ## What this is
 
 Johannes Kunath's personal portfolio: one static page (HTML, CSS, a little JavaScript, no build
-step, no dependencies), served by GitHub Pages from `main`. It is live but unfinished and carries
-`noindex` until launch. Why it exists and what it must say: [docs/INTENT.md](docs/INTENT.md).
+step; one self-hosted library, for the 3D figure), served by GitHub Pages from `main`. It is live
+but unfinished and carries `noindex` until launch. Why it exists and what it must say: [docs/INTENT.md](docs/INTENT.md).
 
 ## Read order (stop when you have enough)
 
@@ -15,7 +15,7 @@ step, no dependencies), served by GitHub Pages from `main`. It is live but unfin
 2. [TODO.md](TODO.md): the backlog. What is done, what is open, who does it.
 3. The doc for your task: [docs/INTENT.md](docs/INTENT.md) for copy, structure or design;
    [docs/CAPTURES.md](docs/CAPTURES.md) for project stills and clips.
-4. Only the code you touch. The whole site is four files.
+4. Only the code you touch. The whole site is five files.
 
 ## Files
 
@@ -25,19 +25,24 @@ step, no dependencies), served by GitHub Pages from `main`. It is live but unfin
 | `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow, Newsreader; SIL OFL) |
 | `projects.js` | The shelf: one entry per project (title, text, kind, still, clip, link, repo) |
 | `main.js` | Renders the shelf, plays a clip on hover (or in view on touch screens), turns the box while scrolling |
-| `assets/box/` | Vinyl figure and accessories of the hero box |
+| `figure3d.js` | The 3D figure and items in the box and on the accessory buttons: load after the page, then replace the flat pictures. How it works is explained at the top of the file |
+| `assets/box/` | Figure and accessories: `figure.glb` and `items.glb` in 3D, one flat `.webp` per object as the fallback |
+| `assets/lib/` | Trimmed three.js for `figure3d.js`, with its license. Rebuild steps: `tools/figure/lib-entry.js` |
 | `assets/shots/`, `assets/clips/` | Project stills (960x600 JPEG) and hover clips (960x600 MP4) |
 | `assets/logos/` | Empty until the official company logos arrive (see `TODO.md`) |
 | `docs/INTENT.md` | Goal, audience, page concept, content rules, decision log |
 | `docs/CAPTURES.md` | Capture status per project, how captures are made, what to watch out for |
 | `docs/CAPTURE-PROMPT.md` | Self-contained prompt for an agent that makes stills and clips |
 | `docs/captures-sheet.jpg` | Contact sheet of the last capture run |
+| `docs/figure3d-sheet.jpg` | The 3D figure in the box at desktop and phone size |
 | `tools/capture/` | Playwright and ffmpeg scripts that made the captures. Dev only, never loaded by the page |
+| `tools/figure/` | Check script for the 3D figure and the list of library parts. Dev only |
 
 ## Rules
 
-- Static site: no build step, no framework, no npm dependencies for the page itself. No external
-  fonts, scripts or trackers. No GitHub Actions (none exist; keep it that way).
+- Static site: no build step, no framework, no npm dependencies for the page itself. The only
+  library is the self-hosted `assets/lib/three-figure.min.js`. No external fonts, scripts or trackers. No
+  GitHub Actions (none exist; keep it that way).
 - Public repository: no personal data beyond what the page already shows. No e-mail addresses,
   street addresses, phone numbers, keys or tokens in code, docs, images or commits.
 - The work case stays without company or customer names, screenshots or numbers beyond those
@@ -77,6 +82,7 @@ There are no tests. Serve the folder and look at it:
 ```sh
 python3 -m http.server 8000          # then open http://127.0.0.1:8000
 node tools/capture/shelf.mjs         # headless check: no failed requests, a clip plays on hover
+node tools/figure/check.mjs          # 3D figure at desktop and phone size, and its fallbacks (needs a GPU)
 ```
 
 Look at desktop width and at a phone width (about 390 px) for any layout change.
