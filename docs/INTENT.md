@@ -44,7 +44,8 @@ Positioning:
 3. **Company strip:** logos of Thermondo, Eigensonne and conenergy; Techem and Elevion Energy as text
    until their complete logo files arrive.
 4. **Where I'm most useful:** four cards from discovery to a new product in a regulated market.
-5. **Work case:** portfolio decarbonisation roadmap, without names or screenshots. Slots for cases
+5. **Work case:** portfolio decarbonisation roadmap, without names or screenshots: three short rows with
+   a symbol each, and a timeline. Keep the text short. Slots for cases
    2 and 3.
 6. **The shelf:** side projects from `projects.js`, each a tile with a still that plays a short clip
    on hover, a coloured tag and one sentence on what makes it special.
