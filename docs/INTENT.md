@@ -104,3 +104,5 @@ Do not bring these back.
 | 2026-12-12 | Fonts are self-hosted | A German site then sends no requests to Google |
 | 2026-12-12 | The page carries `noindex` | Until the launch checklist in `TODO.md` is done |
 | 2026-12-12 | The link goes on LinkedIn only after launch | Johannes adds it himself once the checklist is done |
+| 2026-12-14 | The box holds a real 3D figure that turns with it; the accessories stay flat | The flat picture looked like cardboard when the box turned. It is still shown first and stays with reduced motion, data saver, no WebGL or a failed load |
+| 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |

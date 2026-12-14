@@ -57,6 +57,10 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);lin
 .box-note{text-align:center;font-size:max(11px,3.8cqw);font-weight:500;line-height:1.35}
 .box-panel{left:28%;top:20%;width:44%;height:60%;transform:translateZ(26px);background:#e9fbf8;border-radius:14px}
 .box-figure{left:27%;top:18.5%;width:46%;height:63%;object-fit:contain;transform:translateZ(76px);filter:drop-shadow(0 14px 16px rgba(22,22,29,.28))}
+.box-figure3d{left:10%;top:13%;width:80%;height:74%;opacity:0;transform:translateZ(76px);filter:drop-shadow(0 14px 16px rgba(22,22,29,.28));pointer-events:none}
+.box-figure,.box-figure3d{transition:opacity .3s}
+.has-3d .box-figure{opacity:0}
+.has-3d .box-figure3d{opacity:1}
 .acc{filter:drop-shadow(0 10px 12px rgba(22,22,29,.3))}
 .acc.notebook{left:9%;top:21%;width:13%;transform:translateZ(44px) rotate(-6deg)}
 .acc.snowboard{left:7%;top:34%;height:41%;transform:translateZ(104px) rotate(7deg)}
