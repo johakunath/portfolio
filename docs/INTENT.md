@@ -38,8 +38,8 @@ Positioning:
 ## Page, top to bottom
 
 1. **Hero with the box:** a vinyl figure of Johannes in collector's packaging, with accessories
-   (controller, snowboard, laptop, headphones, suitcase, frying pan). The box turns while scrolling
-   and tilts towards the mouse, wherever it is on the page.
+   (left: laptop, snowboard; right: headphones, controller, frying pan, suitcase). The box turns while
+   scrolling, tilts towards the mouse, wherever it is on the page, and turns under a finger.
 2. **What's in the box:** the three modes as cards.
 3. **Company strip:** logos of Thermondo, Eigensonne and conenergy; Techem and Elevion Energy as text
    until their complete logo files arrive.
@@ -69,13 +69,15 @@ Settled; change only when Johannes asks.
 - Palette: white ground, ink `#16161d`, turquoise `#2ec4b6` for the box and accents (yellow was
   rejected), coral for small accents only. The page is light and may be fun.
 - Type: Newsreader for headlines, Barlow for body text. The name in the navigation is Barlow 600.
-- The box: turned to the right when it enters from the bottom of the screen, straight in the
-  middle, turned to the left as it leaves at the top. Smaller angle on phones. The accessories
+- The box: always turned slightly to the right at the top of the page, so that it reads as 3D at once.
+  Straight in the middle of the screen, turned to the left as it leaves at the top. Smaller angle on
+  phones. No item may hide another or stick out over the edge of the box when it is straight. The accessories
   have different sizes.
 - Cards lift on hover, with an outline and a shadow.
 - "Where I'm most useful" has four cards at most.
 - No project counts anywhere, because the numbers change.
 - The company section is headed "One field, four different companies". Never "the same job".
+- On touch screens only the shelf clips in the middle third of the screen play. With a mouse: on hover.
 - Shelf tags use the three bar colours of "What's in the box": coral for energy tools and concepts,
   turquoise for apps, ink for games.
 - Tool names (Claude Code, Codex) appear in the "Product builder" card only. Never in the work
@@ -115,4 +117,5 @@ Do not bring these back.
 | 2026-12-14 | The box follows the mouse anywhere on the page, not only over the box | Johannes' request. The vertical tilt is small so the window does not cover the name |
 | 2026-12-14 | No proof lines in the three cards; nymoen strategieberatung as fourth company; tags top right in the bar colours; one special sentence per project | Johannes' feedback on the live page |
 | 2026-12-14 | Wärmewende Tycoon shows only version 2 (3D), without a link until it is online | Johannes' request. Version 1 stays online but is no longer linked |
+| 2026-12-14 | The box starts turned right and follows a finger; items rearranged; clips on touch screens play only in the middle of the screen; two subtitles shortened | Johannes' test on the tablet: the box looked flat at first, the left side was crowded, and all clips moved at once |
 | 2026-12-14 | 3D runs on a trimmed, self-hosted three.js (163 KB compressed) instead of `<model-viewer>` | Smaller, no outside requests, and the page itself still needs no build step |

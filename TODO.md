@@ -21,7 +21,7 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
-- [ ] Check on the live page, desktop and phone: box rotation direction, accessory sizes, turquoise shade
+- [ ] Check on the live page, desktop, tablet and phone: turning the box with a finger, accessory sizes, turquoise shade
 
 ## Captures
 
@@ -47,12 +47,14 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Later
 
+- [ ] Idea: draw the shelf section as a real shelf, with the projects standing on its boards
 - [ ] Archive page with portfolio versions 1 and 2
 - [ ] Monthly link check
 - [ ] GitHub profile README with a link to the site, after launch
 
 ## Done
 
+- 2026-12-14: Tablet feedback: box starts turned right and follows a finger, items rearranged, only clips in the middle of the screen play on touch screens, LinkedIn and GitHub logos
 - 2026-12-14: Feedback round on the page: logos for Thermondo, Eigensonne and conenergy, years per company, nymoen strategieberatung added, coloured tags, one special sentence per project, Wärmewende Tycoon shows version 2
 - 2026-12-14: The box follows the mouse anywhere on the page
 - 2026-12-14: Real 3D figure and accessories in the box and on the accessory buttons (`figure3d.js`); flat pictures stay as the fallback. Berlin button became Travel
