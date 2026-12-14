@@ -10,6 +10,8 @@
     if (text) n.textContent = text;
     return n;
   }
+  // Tag colours: the three bars of "What's in the box".
+  var KIND_COLOUR = { 'Energy tool': 'coral', 'Concept': 'coral', 'Live app': 'teal', 'Utility app': 'teal', 'Game': 'ink', 'Kids game': 'ink' };
   (window.PROJECTS || []).forEach(function (p) {
     var tile = el('li', 'tile lift');
     var media = el('div', 'tile-media');
@@ -38,7 +40,7 @@
         }, { threshold: [0, 0.75, 1] }).observe(media);
       }
     }
-    media.appendChild(el('div', 'kind', p.kind));
+    media.appendChild(el('div', 'kind ' + (KIND_COLOUR[p.kind] || 'ink'), p.kind));
     tile.appendChild(media);
 
     var body = el('div', 'tile-body');
@@ -55,6 +57,7 @@
       body.appendChild(el('div', 'note', p.note));
     }
     tile.appendChild(body);
+    if (p.special) tile.appendChild(el('p', 'special', p.special));
     shelf.appendChild(tile);
   });
 
