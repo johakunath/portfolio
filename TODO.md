@@ -10,30 +10,19 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 ## Content (Johannes)
 
-- [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne, Techem, Elevion Energy and conenergy before launch
-- [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
 - [ ] Work case: one sentence for "Why this way"
-- [ ] One sentence per company on what you learned there
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Check on the live page, desktop, tablet and phone: turning the box with a finger, accessory sizes, turquoise shade
 
 ## Captures
 
-Status per project and the how-to: `docs/CAPTURES.md`.
-
-- [ ] Rentenlücke: demo mode with invented data in its own repo, then a still; until then the tile stays plain
+Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Before the link goes on LinkedIn
 
 - [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
 - [ ] Link preview image (`og:image`, 1200x630)
-- [ ] Legal notice and privacy note. Open questions, to settle with someone qualified:
-  - Does a personal portfolio used for job search, and later maybe freelance work, need a legal notice (Impressum, section 5 DDG)?
-  - If yes, which address goes on it? Is there an accepted alternative to the home address?
-  - What does the privacy note have to say about hosting on GitHub Pages (server logs with IP addresses, a US company)?
-  - Are the outgoing links to LinkedIn, GitHub, Vercel and the project pages enough to mention, or do they need more?
-  - Do the project pages on GitHub Pages need their own notices, or does one link back to the portfolio cover them?
 - [ ] Click through all "Open" links once
 - [ ] Agent: tell Johannes when this list is complete; he adds the link to his LinkedIn About and Featured sections himself
 
@@ -48,6 +37,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-15: Quote from Andre Heeg above the closing buttons; still for Rentenlücke from invented data
 - 2026-12-15: Second round on the tile sentences; Wertsteigerung estimator shows as Appreciation estimator
 - 2026-12-15: Stills and clips for Body Explorer, Reunion 2027, Utility Tracker and the finance dashboard (demo data only, "Demo-Daten" badge in every frame). Sanierungsfahrplan Kompakt recaptured with its new name, after the rename inside the app
 - 2026-12-15: Wärmewende Tycoon version 2 (3D) is online at its own URL and linked from the tile, with the note "In review". Version 1 stays online unchanged
