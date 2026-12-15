@@ -4,6 +4,7 @@
 // above the page ("Letzte Ablesung ...", "Snapshot aus dem Google Sheet ...") are hidden: they are
 // about this capture setup, not the app. Starts the app's own dev server. Run: node utility.mjs
 import { spawn } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { launch, recorder, still, sleep, repoDir } from './lib.mjs';
 const vite = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', '8114', '--strictPort', '--host', '127.0.0.1'],
   { cwd: repoDir('Utility-Tracker'), env: { ...process.env, APP_PASSCODE: 'capture', DATABASE_URL: '' } });
@@ -13,9 +14,13 @@ await page.addInitScript(() => {
   localStorage.setItem('energiemonitor-passcode', 'capture');
   addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>main > .note { display: none !important }</style>'));
 });
+// The flats' names come from the private repo's own config, so they never appear in this public repo.
+const { APARTMENTS } = await import(pathToFileURL(repoDir('Utility-Tracker', 'src/config.js')).href);
+const streets = Object.values(APARTMENTS).map(a => a.name.split(/\s/)[0].slice(0, 7).toLowerCase());
+if (streets.length < 2 || streets.some(s => s.length < 5)) { console.log('Flat names not found in the config'); process.exit(1); }
 async function guard(step) {
-  const t = await page.evaluate(() => document.body.innerText);
-  if (/Lindenstr|Stralauer/i.test(t)) { console.log('STREET NAME on page at', step); process.exit(1); }
+  const t = (await page.evaluate(() => document.body.innerText)).toLowerCase();
+  if (streets.some(s => t.includes(s))) { console.log('STREET NAME on page at', step); process.exit(1); }
 }
 await page.goto('http://127.0.0.1:8114/#/'); await sleep(3500); await guard('start');
 const year = y => page.locator('button', { hasText: new RegExp(`^${y}$`) }).first().click();
