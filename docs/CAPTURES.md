@@ -10,7 +10,7 @@ Ruinenstadt shots, in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud s
 
 | Project (slug) | Still | Clip | Script | Open |
 |---|---|---|---|---|
-| iSFP-Schnellcheck (`isfp`) | yes | yes, 7.6 s | `isfp.mjs` | |
+| Sanierungsfahrplan Kompakt, formerly iSFP-Schnellcheck (`isfp`) | yes | yes, 7.6 s | `isfp.mjs` | |
 | Köpenick Kiezradar (`radar`) | yes | yes, 7.2 s | `radar.mjs` | Feed changes daily: check frames for personal names on every re-capture |
 | Ruinenstadt Berlin (`ruin`) | yes | yes, 6.1 s | `ruin.mjs`, `ruin-page.js` | Needs a GPU |
 | Silicon Dawn (`chip`) | yes | yes, 7.0 s | `chip.mjs` (clip only) | Needs a GPU |
@@ -22,8 +22,12 @@ Ruinenstadt shots, in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud s
 | Wertsteigerung estimator (`value`) | yes | yes, 7.3 s | `value.mjs` | |
 | Recipe Compass (`recipe`) | yes | yes, 8.0 s | `recipe.mjs` | AI answer is stubbed (see below) |
 | Winzig im Altbau (`winzig`) | yes | yes, 6.6 s | `winzig.mjs`, `WinzigFilm.cs` | Needs a GPU, Unity and the local folder `Winzig im Altbau` |
-| Toy Kart Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
-| Finance dashboard (`finance`) | no | no | | Needs a demo mode with invented data first, built in its own repo |
+| Toy Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
+| Body Explorer (`body`) | no | no | | Public, tablet app |
+| Reunion 2027 (`reunion`) | no | no | | Public. Keep classmates' names and votes out of frame |
+| Utility Tracker (`utility`) | no | no | | Private repo. Shows only our own meter readings: Johannes is fine with that |
+| Finance dashboard (`finance`) | no | no | | Needs a demo mode with invented data first, built in its own repo (session running 2026-12-15) |
+| Rentenlücke (`pension`) | no | no | | Private, real pension data: needs a demo mode first, like the finance dashboard |
 
 The stills of `isfp`, `radar`, `chip`, `contract`, `beton`, `malen`, `vessel` and `value` are older than
 2026-12-12; their origin is not recorded.
