@@ -34,6 +34,7 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Done
 
+- 2026-12-15: German review round: wording, logo strip in one row, case title breaks cleanly, tab title, Body Explorer tag, Wärmewende note removed
 - 2026-12-15: German version with a DE/EN switch top right (English default, choice remembered); LinkedIn and GitHub logos in the menu; menu items "Work Case" and "AI projects shelf", shelf heading "AI projects shelf"
 - 2026-12-15: Launch: `noindex` removed. Headline "multiple modes", companies newest first under "One industry, four different companies", Vessel linked at bottlesort.vercel.app, Reunion link off, "Why this way" slot removed
 - 2026-12-15: Link preview picture (`assets/og.jpg`, made by `tools/capture/og.mjs`); all project links checked
