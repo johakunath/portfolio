@@ -5,14 +5,13 @@ Done with the date. Why things are the way they are: `docs/INTENT.md`.
 
 ## Status
 
-Live on GitHub Pages from `main`, unfinished, hidden from search engines (`noindex`). Empty slots
+Live on GitHub Pages from `main` and launched on 2026-12-15 (no `noindex` any more). Empty slots
 are left out of the page and marked with HTML comments in `index.html` that point here.
 
 ## Content (Johannes)
 
-- [ ] Work case: one sentence for "Why this way"
 - [ ] Cases 2 and 3
-- [ ] Vessel is not online: its old link (johakunath.github.io/Bottlesort/) is dead and the repo has no deploy. Put it online at its own origin (its service worker expects the root), then set `url` again. Tile shows "Link to come"
+- [ ] Reunion 2027: link switched off until Johannes says it may go live again (then set `url` to https://johakunath.github.io/reunion-2027/ and clear `note`)
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Check on the live page, desktop, tablet and phone: turning the box with a finger, accessory sizes, turquoise shade
 
@@ -20,11 +19,9 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
-## Before the link goes on LinkedIn
+## Launch
 
-- [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
-- [ ] Open the LinkedIn and GitHub links once in a browser (they block automated checks)
-- [ ] Agent: tell Johannes when this list is complete; he adds the link to his LinkedIn About and Featured sections himself
+- [ ] Johannes adds the link to his LinkedIn About and Featured sections
 
 ## Later
 
@@ -37,6 +34,7 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Done
 
+- 2026-12-15: Launch: `noindex` removed. Headline "multiple modes", companies newest first under "One industry, four different companies", Vessel linked at bottlesort.vercel.app, Reunion link off, "Why this way" slot removed
 - 2026-12-15: Link preview picture (`assets/og.jpg`, made by `tools/capture/og.mjs`); all project links checked
 - 2026-12-15: Quote from Andre Heeg above the closing buttons; still for Rentenlücke from invented data
 - 2026-12-15: Second round on the tile sentences; Wertsteigerung estimator shows as Appreciation estimator

@@ -7,7 +7,7 @@ points to, it replaces a handover. `CLAUDE.md` imports this file.
 
 Johannes Kunath's personal portfolio: one static page (HTML, CSS, a little JavaScript, no build
 step; one self-hosted library, for the 3D figure), served by GitHub Pages from `main`. It is live
-but unfinished and carries `noindex` until launch. Why it exists and what it must say: [docs/INTENT.md](docs/INTENT.md).
+and launched (indexed by search engines since 2026-12-15). Why it exists and what it must say: [docs/INTENT.md](docs/INTENT.md).
 
 ## Read order (stop when you have enough)
 
