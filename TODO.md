@@ -11,21 +11,22 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 ## Content (Johannes)
 
 - [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne, Techem, Elevion Energy and conenergy before launch
-- [ ] Agent interviews Johannes about what each project taught them, one project at a time, then rewrites the sentence on its tile (`special` in `projects.js`). Until then the sentences are drafts taken from each project's own description
-- [ ] Find a better name for the iSFP-Schnellcheck app
+- [ ] Vessel and Wertsteigerung estimator: what is special or what did they teach you? Their tile sentences are still drafts
+- [ ] Rename iSFP-Schnellcheck to Sanierungsfahrplan Kompakt inside the app (own session in its repo, running 2026-12-15). The portfolio tile has the new name already; the URL stays
 - [ ] Wärmewende Tycoon: decide when version 2 (3D) may go online. The tile shows it already, with "In progress" instead of a link
 - [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
 - [ ] Work case: one sentence for "Why this way"
 - [ ] One sentence per company on what you learned there
 - [ ] Cases 2 and 3
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
-- [ ] Decide whether `body-explorer` and `reunion-2027` belong on the shelf
 - [ ] Check on the live page, desktop, tablet and phone: turning the box with a finger, accessory sizes, turquoise shade
 
 ## Captures
 
 Status per project and the how-to: `docs/CAPTURES.md`.
 
+- [ ] Stills and clips for Body Explorer, Reunion 2027 and Utility Tracker (agent, `docs/CAPTURE-PROMPT.md`)
+- [ ] Rentenlücke: demo mode with invented data in its own repo, then a still; until then the tile stays plain
 - [ ] Finance dashboard: still only after the app has a demo mode with invented data (work in its own repo); until then the tile stays plain
 
 ## Before the link goes on LinkedIn
@@ -43,6 +44,8 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Later
 
+- [ ] German version of the page with a DE/EN switch top right; English stays the default. After the tile sentences are final, mockup of the switch first (agent)
+
 - [ ] Idea: draw the shelf section as a real shelf, with the projects standing on its boards
 - [ ] Archive page with portfolio versions 1 and 2
 - [ ] Monthly link check
@@ -50,6 +53,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-15: Interview about the projects: new tile sentences, tool names allowed outside work projects. New tiles for Body Explorer, Reunion 2027, Utility Tracker and Rentenlücke. Toy Kart Racer is now Toy Racer
 - 2026-12-15: Ruinenstadt Berlin from above: new still (the big clockwork robot at Alexanderplatz) and a new clip with four boss fights
 - 2026-12-14: Clips for Ruinenstadt Berlin, Silicon Dawn, Toy Kart Racer and Winzig im Altbau, with new stills for all but Silicon Dawn. Filmed by scripts on the desktop PC, no recording by hand needed
 - 2026-12-14: Tablet feedback: box starts turned right and follows a finger, items rearranged, only clips in the middle of the screen play on touch screens, LinkedIn and GitHub logos

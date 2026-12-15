@@ -11,7 +11,7 @@
     return n;
   }
   // Tag colours: the three bars of "What's in the box".
-  var KIND_COLOUR = { 'Energy tool': 'coral', 'Concept': 'coral', 'Live app': 'teal', 'Utility app': 'teal', 'Game': 'ink', 'Kids game': 'ink' };
+  var KIND_COLOUR = { 'Energy tool': 'coral', 'Concept': 'coral', 'Live app': 'teal', 'Utility app': 'teal', 'Game': 'ink', 'Kids game': 'ink', 'Kids app': 'ink' };
   // A clip plays while the mouse is on its tile. Touch screens have no hover: there only the row of tiles
   // closest to the middle of the screen plays, and only inside the middle third. The rest stands still.
   var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
