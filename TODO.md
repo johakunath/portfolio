@@ -11,7 +11,6 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 ## Content (Johannes)
 
 - [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne, Techem, Elevion Energy and conenergy before launch
-- [ ] Vessel and Wertsteigerung estimator: what is special or what did they teach you? Their tile sentences are still drafts
 - [ ] Rename iSFP-Schnellcheck to Sanierungsfahrplan Kompakt inside the app (own session in its repo, running 2026-12-15). The portfolio tile has the new name already; the URL stays
 - [ ] Wärmewende Tycoon: decide when version 2 (3D) may go online. The tile shows it already, with "In progress" instead of a link
 - [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
