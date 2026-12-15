@@ -2,15 +2,15 @@
 
 Status of every shelf tile and how its media were made. The specs (size, length, codec, file size)
 are in the header of `projects.js` and in `docs/CAPTURE-PROMPT.md`; the privacy rules are in the
-prompt. Last run: 2026-12-15, desktop PC, Ruinenstadt Berlin (`ruin`) again from above. Before that, 2026-12-14,
-the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`); contact sheet of that run, with the old
-Ruinenstadt shots, in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud session.
+prompt. Last run: 2026-12-15, desktop PC, `body`, `reunion`, `utility`, `finance` and `isfp` (contact sheet in
+`docs/captures-sheet.jpg`). Earlier that day Ruinenstadt Berlin (`ruin`) again from above. Before that, 2026-12-14,
+the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`). All others: 2026-12-12, cloud session.
 
 ## Status
 
 | Project (slug) | Still | Clip | Script | Open |
 |---|---|---|---|---|
-| Sanierungsfahrplan Kompakt, formerly iSFP-Schnellcheck (`isfp`) | yes | yes, 7.6 s | `isfp.mjs` | |
+| Sanierungsfahrplan Kompakt, formerly iSFP-Schnellcheck (`isfp`) | yes, new name | yes, 8.0 s, new name | `isfp.mjs` | |
 | Köpenick Kiezradar (`radar`) | yes | yes, 7.2 s | `radar.mjs` | Feed changes daily: check frames for personal names on every re-capture |
 | Ruinenstadt Berlin (`ruin`) | yes | yes, 6.1 s | `ruin.mjs`, `ruin-page.js` | Needs a GPU |
 | Silicon Dawn (`chip`) | yes | yes, 7.0 s | `chip.mjs` (clip only) | Needs a GPU |
@@ -23,10 +23,10 @@ Ruinenstadt shots, in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud s
 | Recipe Compass (`recipe`) | yes | yes, 8.0 s | `recipe.mjs` | AI answer is stubbed (see below) |
 | Winzig im Altbau (`winzig`) | yes | yes, 6.6 s | `winzig.mjs`, `WinzigFilm.cs` | Needs a GPU, Unity and the local folder `Winzig im Altbau` |
 | Toy Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
-| Body Explorer (`body`) | no | no | | Public, tablet app |
-| Reunion 2027 (`reunion`) | no | no | | Public. Keep classmates' names and votes out of frame |
-| Utility Tracker (`utility`) | no | no | | Private repo. Shows only our own meter readings: Johannes is fine with that |
-| Finance dashboard (`finance`) | no | no | | Needs a demo mode with invented data first, built in its own repo (session running 2026-12-15) |
+| Body Explorer (`body`) | yes | yes, 8.0 s | `body.mjs` | Needs a GPU |
+| Reunion 2027 (`reunion`) | yes | yes, 7.5 s | `reunion.mjs` | Keep classmates' names and votes out of frame: the script checks it |
+| Utility Tracker (`utility`) | yes | yes, 7.5 s | `utility.mjs` | Private repo. Our own meter readings only, no street names: the script checks it |
+| Finance dashboard (`finance`) | yes | yes, 8.0 s | `finance.mjs` | Demo mode only, badge in every frame: the script checks it |
 | Rentenlücke (`pension`) | no | no | | Private, real pension data: needs a demo mode first, like the finance dashboard |
 
 The stills of `isfp`, `radar`, `chip`, `contract`, `beton`, `malen`, `vessel` and `value` are older than
@@ -47,7 +47,10 @@ the still. The speed of the PC therefore does not matter, and a run repeats clos
   folder with the games if this checkout is not next to them.
 - In the cloud `webgl-fps.mjs` measures how fast a WebGL game runs there. Ruinenstadt and Silicon Dawn:
   about 4 pictures a second, too slow for a clip (limit 15).
-- In a git worktree Playwright may be missing: `npm i playwright` in `tools/capture/` (git-ignored) helps.
+- In a git worktree Playwright may be missing: `npm i playwright` in `tools/capture/` (git-ignored) helps. Pick the version
+  whose browser is already installed (on the desktop PC 1.65 matched).
+- ffmpeg 7 keeps the full colour range of the screencast pictures; `recorder()` converts to the usual TV range, like `cut()`.
+  No ffmpeg on the PATH? `pip install imageio-ffmpeg` brings one.
 
 ## How a capture run works
 
@@ -56,7 +59,8 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
 1. Clone the project repos next to this repo (same parent folder), or set `PROJECTS_DIR`.
    `repoDir()` in `lib.mjs` also finds read-only clones under `<parent>/johakunath/<name>`.
 2. Build where needed: Vessel (`Bottlesort`) and the estimator (`Appreciation-estimator`) with
-   `npm ci && npx vite build --base ./`; Kiezradar with `pnpm install && pnpm build`, then
+   `npm ci && npx vite build --base ./`, Body Explorer (`body-explorer`) the same; Utility Tracker needs `npm ci`
+   only, its script starts the app's own dev server; Kiezradar with `pnpm install && pnpm build`, then
    `PORT=8111 pnpm start`. The others are plain static folders.
 3. Run a script from `tools/capture/`, e.g. `node beton.mjs`. Each script serves the project
    locally, drives it with headless Chromium at 960x600, records with the Chrome screencast and
@@ -68,6 +72,19 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
 
 ## Learnings per project
 
+- **Body Explorer:** 3D, so it runs with the GPU (about 140 pictures a second on the desktop PC). Clip: skeleton off, the
+  body turned by a drag, the liver found by search and isolated. Still: the digestive organs listed one by one, the stomach
+  selected.
+- **Reunion 2027:** the map at the top and the vote name the classmates. The script stays in the "Orte" section,
+  blocks the vote endpoint (no results or comments can load) and stops if a classmate's name is in the viewport.
+  Photos load from Wikipedia, so it needs the internet.
+- **Utility Tracker:** runs on the snapshot in the repo, no database; the script sets a throwaway passcode for the
+  app's dev server. Verlauf and Jahre name the streets of both flats in their chart legends, so only the overview is
+  shown, and the script stops if a street name is on the page. The two notes above the page (reading due, snapshot
+  instead of database) are hidden in the browser.
+- **Finance dashboard:** `?demo=1` only (invented household, see its README). Laid out at 1280x800 and drawn at 0.75,
+  like the repo's own demo stills. The page never scrolls, so the "Demo-Daten" badge is in every frame; the script
+  checks it at each step and stops if real data is requested. The still is the "Ausgaben pro Monat" view.
 - **Recipe Compass:** results need an OpenAI key. `recipe.mjs` sets a dummy key and answers the API
   call itself with five invented dishes, streamed like the real API. Openverse photo search answers
   429 to automated requests, so the script switches to the built-in category photos. The quiz has
@@ -82,7 +99,8 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
   coordinates; re-check them if the picture or the dock changes.
 - **Vessel:** levels need 22 or more moves. The script plays the first moves off camera and records
   the last seven pours.
-- **iSFP-Schnellcheck:** step 01 shows a placeholder street address in the form; keep it out of frame.
+- **Sanierungsfahrplan Kompakt (repo iSFP-Schnellcheck):** step 01 shows a placeholder street address in the form; keep it
+  out of frame. Recaptured 2026-12-15 after the rename; the still is step 03, the renovation packages.
 - **Contracting site:** footer and contact block show an e-mail and a street address; the clip
   stays at the top and uses the design switcher.
 - **Ruinenstadt Berlin:** four boss fights seen from above, like the game's own camera: the big
