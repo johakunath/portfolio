@@ -40,10 +40,10 @@ export function serve(root, port, prefix = '') {
   return new Promise(r => srv.listen(port, '127.0.0.1', () => r(srv)));
 }
 // webgl: software rendering (cloud, slow). gpu: real graphics card on a Windows PC, for 3D games.
-export async function launch({ webgl = false, gpu = false, width = 960, height = 600 } = {}) {
+export async function launch({ webgl = false, gpu = false, width = 960, height = 600, scale = 1 } = {}) {
   const args = gpu ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : webgl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : [];
   const browser = await pw.chromium.launch(gpu ? { args, channel: 'chromium' } : { args });
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, locale: 'de-DE', timezoneId: 'Europe/Berlin' });
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: 'de-DE', timezoneId: 'Europe/Berlin' });
   const page = await context.newPage();
   page.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 200)));
   return { browser, context, page };
@@ -75,7 +75,7 @@ export async function recorder(page) {
       fs.writeFileSync(path.join(dir, 'list.txt'), lines.join('\n'));
       const mp4 = path.join(OUT, name + '.mp4');
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-ss', String(from), '-t', String(len),
-        '-vf', 'fps=30,scale=960:600:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', '-an', mp4]);
+        '-vf', 'fps=30,scale=960:600:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', '-an', mp4]);
       console.log('frames', frames.length, 'span', (frames.at(-1).t - base).toFixed(1), 's', mp4, fs.statSync(mp4).size);
       return mp4;
     }
