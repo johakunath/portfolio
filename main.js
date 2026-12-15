@@ -26,6 +26,8 @@
       if (clip) { clip.central = off[i] <= best + 8; clip.update(); }
     });
   }
+  // Text on the tiles is set by setShelfLang, so the language switch in i18n.js can change it.
+  var tiles = [];
   (window.PROJECTS || []).forEach(function (p) {
     var tile = el('li', 'tile lift');
     var media = el('div', 'tile-media');
@@ -58,27 +60,43 @@
       if (!touch) { tile.addEventListener('focusin', point(true)); tile.addEventListener('focusout', point(false)); }
     }
     medias.push(media);
-    media.appendChild(el('div', 'kind ' + (KIND_COLOUR[p.kind] || 'ink'), p.kind));
+    var t = { p: p, kind: el('div', 'kind ' + (KIND_COLOUR[p.kind] || 'ink'), p.kind) };
+    media.appendChild(t.kind);
     tile.appendChild(media);
 
     var body = el('div', 'tile-body');
     var text = el('div');
     text.appendChild(el('h3', '', p.title));
-    text.appendChild(el('p', '', p.desc));
-    if (p.url && p.note) text.appendChild(el('div', 'note under', p.note));
+    t.desc = text.appendChild(el('p', '', p.desc));
+    if (p.url && p.note) t.note = text.appendChild(el('div', 'note under', p.note));
     body.appendChild(text);
     if (p.url) {
-      var a = el('a', 'open', 'Open');
-      a.href = p.url;
-      a.setAttribute('aria-label', 'Open ' + p.title);
-      body.appendChild(a);
+      t.open = el('a', 'open', 'Open');
+      t.open.href = p.url;
+      body.appendChild(t.open);
     } else if (p.note) {
-      body.appendChild(el('div', 'note', p.note));
+      t.note = body.appendChild(el('div', 'note', p.note));
     }
     tile.appendChild(body);
-    if (p.special) tile.appendChild(el('p', 'special', p.special));
+    if (p.special) t.special = tile.appendChild(el('p', 'special', p.special));
     shelf.appendChild(tile);
+    tiles.push(t);
   });
+  window.setShelfLang = function (lang) {
+    var L = window.I18N, de = lang === 'de';
+    tiles.forEach(function (t) {
+      var p = t.p, d = de && p.de || {};
+      t.kind.textContent = L ? L.kind(lang, p.kind) : p.kind;
+      t.desc.textContent = d.desc || p.desc;
+      if (t.special) t.special.textContent = d.special || p.special;
+      if (t.note) t.note.textContent = L ? L.note(lang, p.note) : p.note;
+      if (t.open) {
+        t.open.textContent = L ? L.open(lang) : 'Open';
+        t.open.setAttribute('aria-label', t.open.textContent + ' ' + p.title);
+      }
+    });
+  };
+  window.setShelfLang('en');
   if (touch && clips.size) {
     var wait = function () { if (!waiting) waiting = requestAnimationFrame(playCentral); };
     window.addEventListener('scroll', wait, { passive: true });

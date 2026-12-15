@@ -133,3 +133,6 @@ Do not bring these back.
 | 2026-12-15 | Headline says "multiple modes" instead of "three modes"; the three cards stay | Johannes' wording |
 | 2026-12-15 | Company section: "One industry, four different companies", newest first | nymoen was consulting, not product, but in the same industry |
 | 2026-12-15 | Reunion 2027 tile without link for now | Johannes switches it on when the group is ready |
+| 2026-12-15 | German version with an EN/DE switch in the menu; English stays the default, the choice is kept in the browser (localStorage). The quote stays in English | Many people in the energy and housing sector prefer German. A quote is not translated |
+| 2026-12-15 | German text avoids "du" and "Sie" ("Kontakt", "Nachricht auf LinkedIn") | Neither form fits every reader |
+| 2026-12-15 | Menu: "Work Case" and "AI projects shelf", with LinkedIn and GitHub logos | Johannes' wording |

@@ -10,6 +10,7 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 ## Content (Johannes)
 
+- [ ] Read the German version once (switch DE top right) and send corrections
 - [ ] Cases 2 and 3
 - [ ] Reunion 2027: link switched off until Johannes says it may go live again (then set `url` to https://johakunath.github.io/reunion-2027/ and clear `note`)
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
@@ -25,7 +26,6 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Later
 
-- [ ] German version of the page with a DE/EN switch top right; English stays the default. After the tile sentences are final, mockup of the switch first (agent)
 
 - [ ] Idea: draw the shelf section as a real shelf, with the projects standing on its boards
 - [ ] Archive page with portfolio versions 1 and 2
@@ -34,6 +34,7 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Done
 
+- 2026-12-15: German version with a DE/EN switch top right (English default, choice remembered); LinkedIn and GitHub logos in the menu; menu items "Work Case" and "AI projects shelf", shelf heading "AI projects shelf"
 - 2026-12-15: Launch: `noindex` removed. Headline "multiple modes", companies newest first under "One industry, four different companies", Vessel linked at bottlesort.vercel.app, Reunion link off, "Why this way" slot removed
 - 2026-12-15: Link preview picture (`assets/og.jpg`, made by `tools/capture/og.mjs`); all project links checked
 - 2026-12-15: Quote from Andre Heeg above the closing buttons; still for Rentenlücke from invented data

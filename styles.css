@@ -31,12 +31,19 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.8vw,48px);let
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding-top:22px;padding-bottom:22px}
 .nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 .nav .name{font-weight:600;font-size:19px;margin-right:auto}
+.nav .social{gap:7px}
+.nav .social .logo{width:18px;height:18px;fill:currentColor;flex:none}
+.lang{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{font:inherit;font-size:14px;font-weight:600;min-height:34px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
 
 /* hero */
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px 72px;padding-top:48px;padding-bottom:72px}
 .hero-text{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:22px}
 .kicker{font-weight:500;color:var(--muted)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:1;letter-spacing:-.028em}
+html[lang="de"] h1{font-size:clamp(38px,4.5vw,64px)} /* "Produktmanager" is long: keeps "Ein" on its line */
 .hero-text p{font-size:20px;max-width:32em;color:var(--ink-2)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;font-weight:500;text-decoration:none;background:var(--soft);color:var(--ink)}
@@ -171,9 +178,13 @@ h2 + .cards{margin-top:26px}
 footer.wrap{padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 
 @media (max-width:900px){
+  .nav .social,.nav .lang{order:1}
+  .nav > a:not(.name):not(.social){order:2}
+  .nav .social span{display:none}
   .chips{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:560px){
+  .nav{gap:6px 18px}
   .section{padding-top:64px}
   .hero{padding-top:24px;padding-bottom:56px}
   .card{padding:22px}
