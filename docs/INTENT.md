@@ -136,3 +136,6 @@ Do not bring these back.
 | 2026-12-15 | German version with an EN/DE switch in the menu; English stays the default, the choice is kept in the browser (localStorage). The quote stays in English | Many people in the energy and housing sector prefer German. A quote is not translated |
 | 2026-12-15 | German text avoids "du" and "Sie" ("Kontakt", "Nachricht auf LinkedIn") | Neither form fits every reader |
 | 2026-12-15 | Menu: "Work Case" and "AI projects shelf", with LinkedIn and GitHub logos | Johannes' wording |
+| 2026-12-15 | Browser tab title is just "Johannes Kunath" | Johannes' request |
+| 2026-12-15 | German review: "Product Builder" stays English, "Adaptiver Generalist", "Markt-Dolmetscher", "Utility-App", "Games"; Body Explorer is tagged Education, for kids and grown-ups | Johannes' review of the live German page |
+| 2026-12-15 | The second "Where I'm most useful" card says Johannes makes decisions that management signs off | Management approves; the decision is his |
