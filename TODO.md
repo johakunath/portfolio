@@ -48,6 +48,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-15: Second round on the tile sentences; Wertsteigerung estimator shows as Appreciation estimator
 - 2026-12-15: Stills and clips for Body Explorer, Reunion 2027, Utility Tracker and the finance dashboard (demo data only, "Demo-Daten" badge in every frame). Sanierungsfahrplan Kompakt recaptured with its new name, after the rename inside the app
 - 2026-12-15: Wärmewende Tycoon version 2 (3D) is online at its own URL and linked from the tile, with the note "In review". Version 1 stays online unchanged
 - 2026-12-15: Interview about the projects: new tile sentences, tool names allowed outside work projects. New tiles for Body Explorer, Reunion 2027, Utility Tracker and Rentenlücke. Toy Kart Racer is now Toy Racer

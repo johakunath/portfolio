@@ -124,3 +124,5 @@ Do not bring these back.
 | 2026-12-15 | iSFP tile leaves out the management demo and what followed from it | That story leads to the work case, which stays generic |
 | 2026-12-15 | Four more tiles: Body Explorer, Reunion 2027, Utility Tracker, Rentenlücke. Private ones show "Private" | Johannes' choice. Private apps with real financial data need a demo mode before any picture |
 | 2026-12-15 | English stays the default language; a German version is on the backlog | Recruiters and the LinkedIn profile are English. Many people in the energy and housing sector prefer German |
+| 2026-12-15 | Finance dashboard: only expense views in stills and clips, never income | Johannes does not want income shown, not even invented |
+| 2026-12-15 | Tile says "Appreciation estimator"; the app itself keeps "Wertsteigerung Estimator" | Johannes: English on the page, no Denglish; renaming the app is not worth it |

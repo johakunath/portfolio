@@ -19,7 +19,7 @@ the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`). All others: 2026
 | Wärmewende Tycoon (`waerme`) | yes, version 2 | yes, 8.0 s, version 2 | `waerme.mjs` | Needs a GPU and the local folder `WaermewendeTycoon2` |
 | Ich will malen (`malen`) | yes | yes, 8.0 s | `malen.mjs` | |
 | Vessel (`vessel`) | yes | yes, 8.0 s | `vessel.mjs` | |
-| Wertsteigerung estimator (`value`) | yes | yes, 7.3 s | `value.mjs` | |
+| Appreciation estimator (`value`) | yes | yes, 7.3 s | `value.mjs` | |
 | Recipe Compass (`recipe`) | yes | yes, 8.0 s | `recipe.mjs` | AI answer is stubbed (see below) |
 | Winzig im Altbau (`winzig`) | yes | yes, 6.6 s | `winzig.mjs`, `WinzigFilm.cs` | Needs a GPU, Unity and the local folder `Winzig im Altbau` |
 | Toy Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
@@ -84,7 +84,7 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
   instead of database) are hidden in the browser.
 - **Finance dashboard:** `?demo=1` only (invented household, see its README). Laid out at 1280x800 and drawn at 0.75,
   like the repo's own demo stills. The page never scrolls, so the "Demo-Daten" badge is in every frame; the script
-  checks it at each step and stops if real data is requested. The still is the "Ausgaben pro Monat" view.
+  checks it at each step and stops if real data is requested. The still is the "Ausgaben pro Monat" view. Expense views only: never the Einnahmen view, also not in a clip.
 - **Recipe Compass:** results need an OpenAI key. `recipe.mjs` sets a dummy key and answers the API
   call itself with five invented dishes, streamed like the real API. Openverse photo search answers
   429 to automated requests, so the script switches to the built-in category photos. The quiz has
