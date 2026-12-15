@@ -65,6 +65,7 @@
     var text = el('div');
     text.appendChild(el('h3', '', p.title));
     text.appendChild(el('p', '', p.desc));
+    if (p.url && p.note) text.appendChild(el('div', 'note under', p.note));
     body.appendChild(text);
     if (p.url) {
       var a = el('a', 'open', 'Open');

@@ -12,7 +12,6 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 - [ ] Use each logo only with that company's permission: check for Thermondo, Eigensonne, Techem, Elevion Energy and conenergy before launch
 - [ ] Rename iSFP-Schnellcheck to Sanierungsfahrplan Kompakt inside the app (own session in its repo, running 2026-12-15). The portfolio tile has the new name already; the URL stays
-- [ ] Wärmewende Tycoon: decide when version 2 (3D) may go online. The tile shows it already, with "In progress" instead of a link
 - [ ] Quote from a LinkedIn recommendation, with name and role (slot above the closing buttons)
 - [ ] Work case: one sentence for "Why this way"
 - [ ] One sentence per company on what you learned there
@@ -52,6 +51,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-15: Wärmewende Tycoon version 2 (3D) is online at its own URL and linked from the tile, with the note "In review". Version 1 stays online unchanged
 - 2026-12-15: Interview about the projects: new tile sentences, tool names allowed outside work projects. New tiles for Body Explorer, Reunion 2027, Utility Tracker and Rentenlücke. Toy Kart Racer is now Toy Racer
 - 2026-12-15: Ruinenstadt Berlin from above: new still (the big clockwork robot at Alexanderplatz) and a new clip with four boss fights
 - 2026-12-14: Clips for Ruinenstadt Berlin, Silicon Dawn, Toy Kart Racer and Winzig im Altbau, with new stills for all but Silicon Dawn. Filmed by scripts on the desktop PC, no recording by hand needed

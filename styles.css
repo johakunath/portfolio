@@ -140,6 +140,7 @@ h2 + .cards{margin-top:26px}
 .tile .special{margin:0 6px;padding-left:12px;border-left:3px solid var(--teal);color:var(--ink-2);font-size:16px;line-height:1.45}
 .tile .open{flex:none;min-height:44px;padding:0 16px;border-radius:12px;background:var(--soft);display:inline-flex;align-items:center;font-weight:500;text-decoration:none}
 .tile .note{flex:none;min-height:44px;display:flex;align-items:center;color:var(--muted);font-size:15px}
+.tile .note.under{min-height:0;margin-top:6px}
 
 /* companies */
 .band{background:var(--soft);margin-top:88px;padding:80px 0}
