@@ -15,7 +15,7 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
 2. [TODO.md](TODO.md): the backlog. What is done, what is open, who does it.
 3. The doc for your task: [docs/INTENT.md](docs/INTENT.md) for copy, structure or design;
    [docs/CAPTURES.md](docs/CAPTURES.md) for project stills and clips.
-4. Only the code you touch. The whole site is five files.
+4. Only the code you touch. The whole site is six files.
 
 ## Files
 
@@ -24,6 +24,7 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
 | `index.html` | All page content. Open slots are HTML comments that point to `TODO.md` |
 | `styles.css` | Styles. Fonts are self-hosted in `assets/fonts/` (Barlow, Newsreader; SIL OFL) |
 | `projects.js` | The shelf: one entry per project (title, text, kind, still, clip, link, repo) |
+| `i18n.js` | Language switch EN/DE: the German page text, tag and note labels. German tile text is the `de` field in `projects.js` |
 | `main.js` | Renders the shelf, plays a clip on hover (on touch screens: in the middle of the screen), turns the box with the scroll, the mouse and a finger |
 | `figure3d.js` | The 3D figure and items in the box and on the accessory buttons: load after the page, then replace the flat pictures. How it works is explained at the top of the file |
 | `assets/box/` | Figure and accessories: `figure.glb` and `items.glb` in 3D, one flat `.webp` per object as the fallback |
@@ -53,7 +54,8 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
 - No tool or technology badges on project tiles.
 - Positioning and design are settled in `docs/INTENT.md` (Message, Design rules, Rejected
   directions). Do not reopen them unprompted.
-- Page copy is English, plain and short. No em dashes, no filler phrases.
+- Page copy is English (the default) and German (switch top right), plain and short. No em dashes,
+  no filler phrases. Change one language, change the other: page text in `i18n.js`, tiles in `projects.js`.
 - Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
   mockup with example content in the chat and let Johannes choose. Routine edits need none.
 - Captures follow the privacy rules in `docs/CAPTURE-PROMPT.md` (demo data only for the finance
