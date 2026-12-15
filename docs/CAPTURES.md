@@ -2,8 +2,9 @@
 
 Status of every shelf tile and how its media were made. The specs (size, length, codec, file size)
 are in the header of `projects.js` and in `docs/CAPTURE-PROMPT.md`; the privacy rules are in the
-prompt. Last run: 2026-12-14, desktop PC, the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`).
-Contact sheet of the first four in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud session.
+prompt. Last run: 2026-12-15, desktop PC, Ruinenstadt Berlin (`ruin`) again from above. Before that, 2026-12-14,
+the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`); contact sheet of that run, with the old
+Ruinenstadt shots, in `docs/captures-sheet.jpg`. All others: 2026-12-12, cloud session.
 
 ## Status
 
@@ -11,7 +12,7 @@ Contact sheet of the first four in `docs/captures-sheet.jpg`. All others: 2026-1
 |---|---|---|---|---|
 | iSFP-Schnellcheck (`isfp`) | yes | yes, 7.6 s | `isfp.mjs` | |
 | Köpenick Kiezradar (`radar`) | yes | yes, 7.2 s | `radar.mjs` | Feed changes daily: check frames for personal names on every re-capture |
-| Ruinenstadt Berlin (`ruin`) | yes | yes, 6.6 s | `ruin.mjs`, `ruin-page.js` | Needs a GPU |
+| Ruinenstadt Berlin (`ruin`) | yes | yes, 6.1 s | `ruin.mjs`, `ruin-page.js` | Needs a GPU |
 | Silicon Dawn (`chip`) | yes | yes, 7.0 s | `chip.mjs` (clip only) | Needs a GPU |
 | Contracting concept site (`contract`) | yes | yes, 6.7 s | `contract.mjs` | |
 | Betongold Tycoon (`beton`) | yes | yes, 8.0 s | `beton.mjs` | |
@@ -80,10 +81,12 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
 - **iSFP-Schnellcheck:** step 01 shows a placeholder street address in the form; keep it out of frame.
 - **Contracting site:** footer and contact block show an e-mail and a street address; the clip
   stays at the top and uses the design switcher.
-- **Ruinenstadt Berlin:** four fights at four landmarks (World Clock, Brandenburg Gate, Memorial Church,
-  Spreepark). Drawing and saving must happen in one step, or the picture is black. Readable text is only
-  the game's own signs. The still is the World Clock next to the TV tower (shot
-  `still` in the script).
+- **Ruinenstadt Berlin:** four boss fights seen from above, like the game's own camera: the big
+  clockwork robot and the World Clock at Alexanderplatz, the T. rex in the Spreepark, the neon square at the
+  Brandenburg Gate. Johannes chose the view (2026-12-15): low or flat angles make the game look worse.
+  The still is picture 39 of the robot fight. In the browser only, the robots' hammer-and-sickle plate is
+  left plain red and the white hit flash is turned down, or the bosses flicker white. Drawing and saving
+  must happen in one step, or the picture is black. Readable text is only the game's own signs.
 - **Silicon Dawn:** the game's automatic player builds the whole campaign, shown as a time-lapse. The
   news list would tint the picture during heatwaves, so the script empties it.
 - **Toy Kart Racer:** only the paper animals drive, and the name labels are hidden. The jump is filmed at
