@@ -6,8 +6,7 @@ changes; log the change under Decisions.
 ## Goal
 
 A personal portfolio for the job search as a product manager, and later possibly freelance work.
-The link goes on LinkedIn once the launch checklist in `TODO.md` is done. Until then the page is
-live on GitHub Pages but hidden from search engines (`noindex`).
+Launched on 2026-12-15: live on GitHub Pages and open to search engines; the link goes on LinkedIn.
 
 ## Audience
 
@@ -126,3 +125,11 @@ Do not bring these back.
 | 2026-12-15 | English stays the default language; a German version is on the backlog | Recruiters and the LinkedIn profile are English. Many people in the energy and housing sector prefer German |
 | 2026-12-15 | Finance dashboard: only expense views in stills and clips, never income | Johannes does not want income shown, not even invented |
 | 2026-12-15 | Tile says "Appreciation estimator"; the app itself keeps "Wertsteigerung Estimator" | Johannes: English on the page, no Denglish; renaming the app is not worth it |
+| 2026-12-15 | No legal notice and no privacy page for now | Johannes' decision: he takes the risk. A legal notice would put a postal address and an e-mail into a public repository for good |
+| 2026-12-15 | No "what I learned" sentence per company | The page focuses on the AI projects; the CV stays on LinkedIn |
+| 2026-12-15 | Quote from Andre Heeg (Head of Sales at Thermondo, Johannes' manager there) above the closing buttons | Thermondo was the longest and most formative role |
+| 2026-12-15 | Company logos stay without asking the companies | Johannes' decision |
+| 2026-12-15 | Launch: `noindex` removed, without a legal notice and without the "Why this way" row in the work case | Johannes' decision |
+| 2026-12-15 | Headline says "multiple modes" instead of "three modes"; the three cards stay | Johannes' wording |
+| 2026-12-15 | Company section: "One industry, four different companies", newest first | nymoen was consulting, not product, but in the same industry |
+| 2026-12-15 | Reunion 2027 tile without link for now | Johannes switches it on when the group is ready |

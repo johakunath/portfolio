@@ -159,6 +159,11 @@ h2 + .cards{margin-top:26px}
 .item canvas{position:absolute;inset:0;width:100%;height:100%}
 .chips .has-3d img{visibility:hidden}
 
+/* quote */
+.quote{padding-top:72px}
+.quote blockquote{margin:0;max-width:44em;padding-left:22px;border-left:3px solid var(--teal)}
+.quote p{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.3;color:var(--ink)}
+.quote footer{margin-top:12px;color:var(--muted);font-size:16px}
 /* closing */
 .closing{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between;padding-top:88px;padding-bottom:64px}
 .closing h2{margin-bottom:6px}

@@ -27,7 +27,7 @@ the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`). All others: 2026
 | Reunion 2027 (`reunion`) | yes | yes, 7.5 s | `reunion.mjs` | Keep classmates' names and votes out of frame: the script checks it |
 | Utility Tracker (`utility`) | yes | yes, 7.5 s | `utility.mjs` | Private repo. Our own meter readings only, no street names: the script checks it |
 | Finance dashboard (`finance`) | yes | yes, 8.0 s | `finance.mjs` | Demo mode only, badge in every frame: the script checks it |
-| Rentenlücke (`pension`) | no | no | | Private, real pension data: needs a demo mode first, like the finance dashboard |
+| Rentenlücke (`pension`) | yes | no | by hand | Private. Still made by a local session from an invented household entered only for the shot; no demo mode in the app |
 
 The stills of `isfp`, `radar`, `chip`, `contract`, `beton`, `malen`, `vessel` and `value` are older than
 2026-12-12; their origin is not recorded.
