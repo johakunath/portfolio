@@ -18,7 +18,7 @@
     'box.alt': 'Vinylfigur von Johannes',
     'modes.title': 'Was in der Box steckt',
     'modes.lead': 'Ein End-to-End-Produktmanager mit über 10 Jahren Erfahrung. Ich kümmere mich um das Warum und das Was und baue erste Prototypen, damit Kunden und Stakeholder früh Feedback geben können. Das Wie bleibt bei Entwicklung und Design.',
-    'modes.1.t': 'Markt-Dolmetscher',
+    'modes.1.t': 'Market Translator',
     'modes.1.p': 'Politik und Wirtschaft studiert, Public Affairs aus der Praxis. Ich übersetze Regulierung, Förderung und Unit Economics in Produktentscheidungen.',
     'modes.2.t': 'Product Builder',
     'modes.2.p': 'Ich baue Prototypen und erste Versionen selbst, mit agentischen KI-Tools wie Claude Code und Codex. Über eine Idee mit funktionierender Version wird schneller entschieden.',
