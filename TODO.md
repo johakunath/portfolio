@@ -50,6 +50,7 @@ Status per project and the how-to: `docs/CAPTURES.md`.
 
 ## Done
 
+- 2026-12-15: Ruinenstadt Berlin from above: new still (the big clockwork robot at Alexanderplatz) and a new clip with four boss fights
 - 2026-12-14: Clips for Ruinenstadt Berlin, Silicon Dawn, Toy Kart Racer and Winzig im Altbau, with new stills for all but Silicon Dawn. Filmed by scripts on the desktop PC, no recording by hand needed
 - 2026-12-14: Tablet feedback: box starts turned right and follows a finger, items rearranged, only clips in the middle of the screen play on touch screens, LinkedIn and GitHub logos
 - 2026-12-14: Feedback round on the page: company logos, years per company, nymoen strategieberatung added, coloured tags, one special sentence per project, Wärmewende Tycoon shows version 2
