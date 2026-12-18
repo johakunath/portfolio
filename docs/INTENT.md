@@ -141,5 +141,5 @@ Do not bring these back.
 | 2026-12-15 | German review: "Product Builder" and "Market Translator" stay English, "Adaptiver Generalist", "Utility-App", "Games"; Body Explorer is tagged Education, for kids and grown-ups | Johannes' review of the live German page |
 | 2026-12-15 | The second "Where I'm most useful" card says Johannes makes decisions that management signs off | Management approves; the decision is his |
 | 2026-12-18 | Closing line "Happy to talk about product, energy and building with AI" instead of "For a role, a project or a product question"; no job-search wording on the page or in the repo docs | Colleagues see the page. Open to offers is fine, looking unhappy is not |
-| 2026-12-18 | German check as a local script plus a Claude Code hook, not a GitHub Action | No GitHub Actions on this site; a check before each commit catches it earlier |
+| 2026-12-18 | German check as a git commit hook, not a GitHub Action | No GitHub Actions on this site; a check before each commit catches it earlier |
 | 2026-12-18 | No visitor tracking for now; Cloudflare Web Analytics is on the backlog | Not a product. Search Console and LinkedIn post stats give a rough idea without a script |

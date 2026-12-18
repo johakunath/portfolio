@@ -39,7 +39,8 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
 | `tools/capture/` | Playwright and ffmpeg scripts that made the captures. Dev only, never loaded by the page |
 | `tools/figure/` | Check script for the 3D figure and the list of library parts. Dev only |
 | `tools/i18n/` | German check: every English text has a German one, and changed together. Dev only |
-| `.claude/settings.json` | Claude Code hook: runs the German check before every commit and blocks it on failure |
+| `.githooks/commit-msg` | Runs the German check on every commit and stops it on failure. Active after `git config core.hooksPath .githooks` |
+| `.claude/settings.json` | Claude Code: switches the git hooks on at session start |
 
 ## Rules
 
@@ -58,8 +59,9 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
   directions). Do not reopen them unprompted.
 - Page copy is English (the default) and German (switch top right), plain and short. No em dashes,
   no filler phrases. Change one language, change the other: page text in `i18n.js`, tiles in `projects.js`.
-  Run `node tools/i18n/check.mjs` before every commit (Claude Code does it by hook). If German truly
-  needs no change, put `i18n-ok: <key>` in the commit message.
+  Both go in the same commit: git checks it (`tools/i18n/check.mjs`). Any agent other than Claude Code
+  runs `git config core.hooksPath .githooks` once per clone. If German truly needs no change, put
+  `i18n-ok: <key>` in the commit message.
 - No wording that signals a job search ("for a role", "open to work", "looking for"): colleagues
   read the page. This holds for the docs in this public repository too.
 - Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
