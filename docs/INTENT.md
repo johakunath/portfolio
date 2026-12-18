@@ -5,13 +5,13 @@ changes; log the change under Decisions.
 
 ## Goal
 
-A personal portfolio that shows what kind of product manager Johannes is, for his network, future
-employers and possibly freelance work. It must not read like an active job search: colleagues see it.
+A personal portfolio that shows what kind of product manager Johannes is, for his network and
+anyone who wants to work with him.
 Launched on 2026-12-15: live on GitHub Pages and open to search engines; the link goes on LinkedIn.
 
 ## Audience
 
-Product leads, peers, colleagues, hiring managers and recruiters who open the link from LinkedIn and give it a minute
+Product people, peers and hiring managers who open the link from LinkedIn and give it a minute
 or two. They should leave knowing what kind of product manager Johannes is and that he builds
 things himself.
 
@@ -50,7 +50,7 @@ Positioning:
    on hover, a coloured tag and one sentence on what makes it special.
 7. **One field, four companies:** stage, years and role per company, oldest first.
 8. **Accessories:** interests as buttons, each with its item from the box. The item turns on hover.
-9. **Say hello:** LinkedIn and GitHub.
+9. **Get in touch:** LinkedIn and GitHub.
 
 ## Content rules
 
@@ -126,7 +126,7 @@ Do not bring these back.
 | 2026-12-15 | English stays the default language; a German version is on the backlog | Most readers and the LinkedIn profile are English. Many people in the energy and housing sector prefer German |
 | 2026-12-15 | Finance dashboard: only expense views in stills and clips, never income | Johannes does not want income shown, not even invented |
 | 2026-12-15 | Tile says "Appreciation estimator"; the app itself keeps "Wertsteigerung Estimator" | Johannes: English on the page, no Denglish; renaming the app is not worth it |
-| 2026-12-15 | No legal notice and no privacy page for now | Johannes' decision: he takes the risk. A legal notice would put a postal address and an e-mail into a public repository for good |
+| 2026-12-15 | No legal notice and no privacy page for now | Johannes' decision. A legal notice would put a postal address and an e-mail into a public repository for good |
 | 2026-12-15 | No "what I learned" sentence per company | The page focuses on the AI projects; the CV stays on LinkedIn |
 | 2026-12-15 | Quote from Andre Heeg (Head of Sales at Thermondo, Johannes' manager there) above the closing buttons | Thermondo was the longest and most formative role |
 | 2026-12-15 | Company logos stay without asking the companies | Johannes' decision |
@@ -140,6 +140,6 @@ Do not bring these back.
 | 2026-12-15 | Browser tab title is just "Johannes Kunath" | Johannes' request |
 | 2026-12-15 | German review: "Product Builder" and "Market Translator" stay English, "Adaptiver Generalist", "Utility-App", "Games"; Body Explorer is tagged Education, for kids and grown-ups | Johannes' review of the live German page |
 | 2026-12-15 | The second "Where I'm most useful" card says Johannes makes decisions that management signs off | Management approves; the decision is his |
-| 2026-12-18 | Closing line "Happy to talk about product, energy and building with AI" instead of "For a role, a project or a product question"; no job-search wording on the page or in the repo docs | Colleagues see the page. Open to offers is fine, looking unhappy is not |
+| 2026-12-18 | Closing is just "Get in touch" / "Kontakt" with the buttons, no sentence | Johannes' wording: short and generic |
 | 2026-12-18 | German check as a git commit hook, not a GitHub Action | No GitHub Actions on this site; a check before each commit catches it earlier |
 | 2026-12-18 | No visitor tracking for now; Cloudflare Web Analytics is on the backlog | Not a product. Search Console and LinkedIn post stats give a rough idea without a script |

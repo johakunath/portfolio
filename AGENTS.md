@@ -62,8 +62,8 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
   Both go in the same commit: git checks it (`tools/i18n/check.mjs`). Any agent other than Claude Code
   runs `git config core.hooksPath .githooks` once per clone. If German truly needs no change, put
   `i18n-ok: <key>` in the commit message.
-- No wording that signals a job search ("for a role", "open to work", "looking for"): colleagues
-  read the page. This holds for the docs in this public repository too.
+- The contact part stays generic: no "for a role", "open to work" or "looking for", on the page or
+  in the docs of this public repository.
 - Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
   mockup with example content in the chat and let Johannes choose. Routine edits need none.
 - Captures follow the privacy rules in `docs/CAPTURE-PROMPT.md` (demo data only for the finance
@@ -110,4 +110,4 @@ Look at desktop width and at a phone width (about 390 px) for any layout change.
 
 - Flag any change to English page text (`index.html`, `desc`/`special` in `projects.js`) without the
   matching German change (`i18n.js`, `de` in `projects.js`), unless the commit says `i18n-ok`.
-- Flag wording that signals a job search, and anything that breaks the rules above.
+- Flag contact wording that is not generic (see Rules), and anything that breaks the rules above.
