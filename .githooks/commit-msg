@@ -1,0 +1,3 @@
+#!/bin/sh
+# German check on the staged files (tools/i18n/check.mjs). Needs: git config core.hooksPath .githooks
+exec node tools/i18n/check.mjs --staged --msg "$1"

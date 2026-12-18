@@ -38,6 +38,9 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
 | `docs/figure3d-sheet.jpg` | The 3D figure in the box at desktop and phone size |
 | `tools/capture/` | Playwright and ffmpeg scripts that made the captures. Dev only, never loaded by the page |
 | `tools/figure/` | Check script for the 3D figure and the list of library parts. Dev only |
+| `tools/i18n/` | German check: every English text has a German one, and changed together. Dev only |
+| `.githooks/commit-msg` | Runs the German check on every commit and stops it on failure. Active after `git config core.hooksPath .githooks` |
+| `.claude/settings.json` | Claude Code: switches the git hooks on at session start |
 
 ## Rules
 
@@ -56,6 +59,11 @@ and launched (indexed by search engines since 2026-12-15). Why it exists and wha
   directions). Do not reopen them unprompted.
 - Page copy is English (the default) and German (switch top right), plain and short. No em dashes,
   no filler phrases. Change one language, change the other: page text in `i18n.js`, tiles in `projects.js`.
+  Both go in the same commit: git checks it (`tools/i18n/check.mjs`). Any agent other than Claude Code
+  runs `git config core.hooksPath .githooks` once per clone. If German truly needs no change, put
+  `i18n-ok: <key>` in the commit message.
+- The contact part stays generic: no "for a role", "open to work" or "looking for", on the page or
+  in the docs of this public repository.
 - Mockup first: before a new section, layout or visual whose form is not settled, show a quick SVG
   mockup with example content in the chat and let Johannes choose. Routine edits need none.
 - Captures follow the privacy rules in `docs/CAPTURE-PROMPT.md` (demo data only for the finance
@@ -85,6 +93,7 @@ There are no tests. Serve the folder and look at it:
 python3 -m http.server 8000          # then open http://127.0.0.1:8000
 node tools/capture/shelf.mjs         # headless check: no failed requests, a clip plays on hover
 node tools/figure/check.mjs          # 3D figure at desktop and phone size, and its fallbacks (needs a GPU)
+node tools/i18n/check.mjs            # German text complete and changed together with the English
 ```
 
 Look at desktop width and at a phone width (about 390 px) for any layout change.
@@ -96,3 +105,9 @@ Look at desktop width and at a phone width (about 390 px) for any layout change.
 - **Swap in company logos:** files into `assets/logos/`, then follow the comment above the company
   strip in `index.html`.
 - **Launch:** the checklist under "Before the link goes on LinkedIn" in `TODO.md`.
+
+## Review guidelines
+
+- Flag any change to English page text (`index.html`, `desc`/`special` in `projects.js`) without the
+  matching German change (`i18n.js`, `de` in `projects.js`), unless the commit says `i18n-ok`.
+- Flag contact wording that is not generic (see Rules), and anything that breaks the rules above.

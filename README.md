@@ -18,6 +18,7 @@ Personal site of Johannes Kunath. Static files, no build step, served by GitHub 
 | `docs/CAPTURE-PROMPT.md` | Prompt for an AI coding agent to make stills and teaser clips |
 | `tools/capture/` | Scripts that make the captures (development only) |
 | `tools/figure/` | Check for the 3D figure (development only) |
+| `tools/i18n/` | Check that every English text has its German one (development only) |
 
 To add a project, add one entry to `projects.js`. To preview locally, serve the folder with any
 static web server.

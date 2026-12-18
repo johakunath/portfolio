@@ -75,7 +75,6 @@
     'acc.games': 'Games',
     'quote.by': 'Andre Heeg, Head of Sales bei Thermondo, in einer LinkedIn-Empfehlung',
     'hello.title': 'Kontakt',
-    'hello.text': 'Für eine Stelle, ein Projekt oder eine Produktfrage.',
     'hello.li': 'Nachricht auf LinkedIn'
   };
   // Shelf labels. Keys are the English values in projects.js.
