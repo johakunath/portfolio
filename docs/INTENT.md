@@ -5,12 +5,13 @@ changes; log the change under Decisions.
 
 ## Goal
 
-A personal portfolio for the job search as a product manager, and later possibly freelance work.
+A personal portfolio that shows what kind of product manager Johannes is, for his network, future
+employers and possibly freelance work. It must not read like an active job search: colleagues see it.
 Launched on 2026-12-15: live on GitHub Pages and open to search engines; the link goes on LinkedIn.
 
 ## Audience
 
-Hiring managers, recruiters and product leads who open the link from LinkedIn and give it a minute
+Product leads, peers, colleagues, hiring managers and recruiters who open the link from LinkedIn and give it a minute
 or two. They should leave knowing what kind of product manager Johannes is and that he builds
 things himself.
 
@@ -29,7 +30,7 @@ Positioning:
   gets a decision sooner. The page sells the outcome, not the build.
 - Division of labour: product answers the why and the what, engineers and designers answer the
   how. Never present Johannes as an engineer, or as a builder only.
-- He wants to stay hireable across energy, electricity, proptech and other sectors. Nothing on the
+- He wants to stay relevant across energy, electricity, proptech and other sectors. Nothing on the
   page may tie him to heating alone.
 - Wording: "end-to-end product manager" and "agentic AI tools". Not "jack of all trades", not
   "vibe coding", not "AI product manager".
@@ -122,7 +123,7 @@ Do not bring these back.
 | 2026-12-15 | Tile sentences may name tools and models (Blender, Looker Studio, Claude Fable 5.2), except on projects made for work | Johannes: they show his stack. Work projects stay without, because the tools are not cleared there |
 | 2026-12-15 | iSFP tile leaves out the management demo and what followed from it | That story leads to the work case, which stays generic |
 | 2026-12-15 | Four more tiles: Body Explorer, Reunion 2027, Utility Tracker, Rentenlücke. Private ones show "Private" | Johannes' choice. Private apps with real financial data need a demo mode before any picture |
-| 2026-12-15 | English stays the default language; a German version is on the backlog | Recruiters and the LinkedIn profile are English. Many people in the energy and housing sector prefer German |
+| 2026-12-15 | English stays the default language; a German version is on the backlog | Most readers and the LinkedIn profile are English. Many people in the energy and housing sector prefer German |
 | 2026-12-15 | Finance dashboard: only expense views in stills and clips, never income | Johannes does not want income shown, not even invented |
 | 2026-12-15 | Tile says "Appreciation estimator"; the app itself keeps "Wertsteigerung Estimator" | Johannes: English on the page, no Denglish; renaming the app is not worth it |
 | 2026-12-15 | No legal notice and no privacy page for now | Johannes' decision: he takes the risk. A legal notice would put a postal address and an e-mail into a public repository for good |
@@ -139,3 +140,6 @@ Do not bring these back.
 | 2026-12-15 | Browser tab title is just "Johannes Kunath" | Johannes' request |
 | 2026-12-15 | German review: "Product Builder" and "Market Translator" stay English, "Adaptiver Generalist", "Utility-App", "Games"; Body Explorer is tagged Education, for kids and grown-ups | Johannes' review of the live German page |
 | 2026-12-15 | The second "Where I'm most useful" card says Johannes makes decisions that management signs off | Management approves; the decision is his |
+| 2026-12-18 | Closing line "Happy to talk about product, energy and building with AI" instead of "For a role, a project or a product question"; no job-search wording on the page or in the repo docs | Colleagues see the page. Open to offers is fine, looking unhappy is not |
+| 2026-12-18 | German check as a local script plus a Claude Code hook, not a GitHub Action | No GitHub Actions on this site; a check before each commit catches it earlier |
+| 2026-12-18 | No visitor tracking for now; Cloudflare Web Analytics is on the backlog | Not a product. Search Console and LinkedIn post stats give a rough idea without a script |
