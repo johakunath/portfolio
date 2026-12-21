@@ -143,3 +143,4 @@ Do not bring these back.
 | 2026-12-18 | Closing is just "Get in touch" / "Kontakt" with the buttons, no sentence | Johannes' wording: short and generic |
 | 2026-12-18 | German check as a git commit hook, not a GitHub Action | No GitHub Actions on this site; a check before each commit catches it earlier |
 | 2026-12-18 | No visitor tracking for now; Cloudflare Web Analytics is on the backlog | Not a product. Search Console and LinkedIn post stats give a rough idea without a script |
+| 2026-12-21 | Reunion 2027 tile links to https://johakunath.github.io/reunion-2027/ again | Johannes: date and place are settled |

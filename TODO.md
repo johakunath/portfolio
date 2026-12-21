@@ -12,7 +12,6 @@ are left out of the page and marked with HTML comments in `index.html` that poin
 
 - [ ] Read the German version once (switch DE top right) and send corrections
 - [ ] Cases 2 and 3
-- [ ] Reunion 2027: link switched off until Johannes says it may go live again (then set `url` to https://johakunath.github.io/reunion-2027/ and clear `note`)
 - [ ] Public links for Winzig im Altbau and Recipe Compass (Recipe Compass is on GitHub Pages already, see its repo; decide whether it may be linked)
 - [ ] Check on the live page, desktop, tablet and phone: turning the box with a finger, accessory sizes, turquoise shade
 
@@ -41,6 +40,7 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Done
 
+- 2026-12-21: Reunion 2027 tile links to the live page again (date and place are settled)
 - 2026-12-18: Closing is just "Get in touch" / "Kontakt" with the buttons (EN and DE). German check `tools/i18n/check.mjs`, run by git on every commit (`.githooks/`)
 - 2026-12-15: German review round: wording, logo strip in one row, case title breaks cleanly, tab title, Body Explorer tag, Wärmewende note removed
 - 2026-12-15: German version with a DE/EN switch top right (English default, choice remembered); LinkedIn and GitHub logos in the menu; menu items "Work Case" and "AI projects shelf", shelf heading "AI projects shelf"
