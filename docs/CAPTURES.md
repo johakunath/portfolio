@@ -2,7 +2,7 @@
 
 Status of every shelf tile and how its media were made. The specs (size, length, codec, file size)
 are in the header of `projects.js` and in `docs/CAPTURE-PROMPT.md`; the privacy rules are in the
-prompt. Last run: 2026-12-15, desktop PC, `body`, `reunion`, `utility`, `finance` and `isfp` (contact sheet in
+prompt. Last run: 2026-12-27, cloud session, `wie`. Before that, 2026-12-15, desktop PC, `body`, `reunion`, `utility`, `finance` and `isfp` (contact sheet in
 `docs/captures-sheet.jpg`). Earlier that day Ruinenstadt Berlin (`ruin`) again from above. Before that, 2026-12-14,
 the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`). All others: 2026-12-12, cloud session.
 
@@ -24,6 +24,7 @@ the five 3D games (`ruin`, `chip`, `kart`, `winzig`, `waerme`). All others: 2026
 | Winzig im Altbau (`winzig`) | yes | yes, 6.6 s | `winzig.mjs`, `WinzigFilm.cs` | Needs a GPU, Unity and the local folder `Winzig im Altbau` |
 | Toy Racer (`kart`) | yes | yes, 6.6 s | `kart.mjs`, `kart-studio.gd` | Needs a GPU and Godot |
 | Body Explorer (`body`) | yes | yes, 8.0 s | `body.mjs` | Needs a GPU |
+| Wie funktioniert das? (`wie`) | yes | yes, 7.8 s | `wie.mjs` | |
 | Reunion 2027 (`reunion`) | yes | yes, 7.5 s | `reunion.mjs` | Keep classmates' names and votes out of frame: the script checks it |
 | Utility Tracker (`utility`) | yes | yes, 7.5 s | `utility.mjs` | Private repo. Our own meter readings only, no street names: the script checks it |
 | Finance dashboard (`finance`) | yes | yes, 8.0 s | `finance.mjs` | Demo mode only, badge in every frame: the script checks it |
@@ -75,6 +76,9 @@ Everything is in `tools/capture/` (Node with Playwright, ffmpeg, Python with Pil
 - **Body Explorer:** 3D, so it runs with the GPU (about 140 pictures a second on the desktop PC). Clip: skeleton off, the
   body turned by a drag, the liver found by search and isolated. Still: the digestive organs listed one by one, the stomach
   selected.
+- **Wie funktioniert das?:** 3D, but made in the cloud: the script stops the page's clock and films picture by picture
+  through the app's own `window.machine`, so the slow drawing does not matter. Build the repo first (`npm ci && npx vite
+  build --base ./`). Clip and still show the digger.
 - **Reunion 2027:** the map at the top and the vote name the classmates. The script stays in the "Orte" section,
   blocks the vote endpoint (no results or comments can load) and stops if a classmate's name is in the viewport.
   Photos load from Wikipedia, so it needs the internet.

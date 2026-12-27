@@ -40,6 +40,7 @@ Status per project and the how-to: `docs/CAPTURES.md`. Nothing open.
 
 ## Done
 
+- 2026-12-27: New tile Wie funktioniert das?, next to Body Explorer, with still and clip
 - 2026-12-21: Reunion 2027 tile links to the live page again (date and place are settled)
 - 2026-12-18: Closing is just "Get in touch" / "Kontakt" with the buttons (EN and DE). German check `tools/i18n/check.mjs`, run by git on every commit (`.githooks/`)
 - 2026-12-15: German review round: wording, logo strip in one row, case title breaks cleanly, tab title, Body Explorer tag, Wärmewende note removed
