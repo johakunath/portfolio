@@ -11,7 +11,7 @@
     'nav.shelf': 'KI-Projekte',
     'hero.kicker': 'Produktmanager, Berlin',
     'hero.title': 'Ein Produktmanager, viele Modi.',
-    'hero.text': 'Ich erkunde, baue, bewerte und verbessere. Über 10 Jahre in Energie und Technologie, und ein Regal voller Nebenprojekte, die zeigen, wie ich arbeite.',
+    'hero.text': 'Ich analysiere, baue, bewerte und verbessere. Über 10 Jahre in Energie und Technologie, und ein Regal voller Nebenprojekte, die zeigen, wie ich arbeite.',
     'hero.shelf': 'Zum Regal',
     'hero.case': 'Zum Praxisbeispiel',
     'box.note': 'Mit Controller, Snowboard, Laptop, Kopfhörern, Koffer, Pfanne und einem Faible für Berlin',
